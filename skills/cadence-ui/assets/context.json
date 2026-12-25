@@ -67,6 +67,27 @@
       "tokens": 178
     },
     {
+      "id": "engineering",
+      "heading": "Implement a UI change",
+      "terms": "implement implementation build engineering frontend architecture component components state ownership reuse tailwind primitives shadcn",
+      "hash": "bcaa6fdc7b62781dfe7b3a55",
+      "tokens": 153
+    },
+    {
+      "id": "engineering/react",
+      "heading": "Component composition in React",
+      "terms": "react nextjs hydration props slots variants hooks",
+      "hash": "43acb18435777345cdfb66ab",
+      "tokens": 129
+    },
+    {
+      "id": "engineering/speed",
+      "heading": "Performance on the critical path",
+      "terms": "performance latency loadingtime lcp cls inp waterfall bundle rerenders rendering vitals",
+      "hash": "573878d53f55ad07b24da675",
+      "tokens": 120
+    },
+    {
       "id": "feeds",
       "heading": "Browse a stream",
       "terms": "feed feeds linkedin instagram stream post posts timeline stories",

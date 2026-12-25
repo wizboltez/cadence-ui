@@ -18,6 +18,11 @@ const hints = {
     ['composition','composition landing branding visual concept expressive storytelling'],
     ['simplify','simplify clutter generic template filler decorative decoration']
   ],
+  'engineering': [
+    ['','implement implementation build engineering frontend architecture component components state ownership reuse tailwind primitives shadcn'],
+    ['react','react nextjs hydration props slots variants hooks'],
+    ['speed','performance latency loadingtime lcp cls inp waterfall bundle rerenders rendering vitals']
+  ],
   'feeds': [['','feed feeds linkedin instagram stream post posts timeline stories']],
   'media': [['','media video audio playback play listen youtube spotify player podcast']],
   'plan': [['','analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence']],
