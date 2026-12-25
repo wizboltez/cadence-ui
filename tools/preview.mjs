@@ -11,7 +11,7 @@ const files = ['SKILL.md', 'agents/openai.yaml','assets/directions.json','assets
   ...['references','scripts'].flatMap(dir=>readdirSync(join(root,main,dir)).sort().filter(x=>/^[a-z-]+\.(?:md|mts)$/.test(x)).map(x=>dir+'/'+x))]
 const repo = [...files.map(p=>main+p),'README.md','examples/fieldwork.html','examples/ledger.html','examples/inbox.html',
   'evaluations/briefs.json','evaluations/review.md','tests/color.test.mts','tests/tokens.test.mts',
-  'tests/context.test.mts','tests/browser.mjs','package.json','tools/index-context.mjs','tools/preview.mjs','tools/preview.html','.gitignore','.gitattributes']
+  'tests/context.test.mts','tests/browser.mjs','tests/public.mjs','package.json','tools/index-context.mjs','tools/preview.mjs','tools/preview.html','.gitignore','.gitattributes']
 const source = Object.fromEntries(repo.map(path=>[path,read(path)]))
 // Embed only the repository's pure browser-compatible modules. Keep file contents inert.
 const engine = ['color','tokens'].map(name=>{
@@ -23,11 +23,7 @@ const entries=catalog.sections
 const checked=search(entries.map(e=>e.terms).join(' '),entries,name=>source[main+'references/'+name+'.md'])
 const hashes=new Map(checked.map(c=>[c.id,c.hash]))
 if(entries.some(e=>hashes.get(e.id)!==e.hash)) throw Error('Guide changed. Rebuild the context index.')
-const context=source[main+'scripts/context.mts'].split('\ntype State =')[0]
-const retrieval=stripTypeScriptTypes(context.slice(context.indexOf('export function chunks')))
-  .replace(/^export /gm,'')
-  .replace(/load=.*readFileSync.*$/m,'load=loadGuide) {')
-  .replace('digest(body)','entry.hash')
+const retrieval=stripTypeScriptTypes(source[main+'scripts/router.mts']).replace(/^export /gm,'')
 if (/<\/script/i.test(engine+retrieval)) throw Error('Unexpected script terminator')
 const payload=JSON.stringify(source).replaceAll('<','\\u003c')
 const result=source['tools/preview.html'].replace('/* ENGINE */',()=>engine)
