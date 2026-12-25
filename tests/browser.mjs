@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { generate, css } from '../skills/cadence-ui/scripts/tokens.mts'
+import { checkCanvas } from '../skills/cadence-ui/scripts/canvas.mts'
 import '../tools/preview.mjs'
 
 const {chromium} = createRequire(import.meta.url)('playwright')
@@ -9,6 +10,19 @@ const profiles = JSON.parse(readFileSync(new URL('../skills/cadence-ui/assets/di
 const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined})
 const problems=[]
 try {
+  const shell=await browser.newPage({offline:true})
+  await shell.setContent('<body style="background:#181818"><iframe></iframe>')
+  const frame=shell.frames()[1]
+  const markup='<h1 style="color:#1b2137">Search results</h1><p style="color:#626c80">Buyer questions</p>'
+  await frame.setContent(markup)
+  assert.match(await checkCanvas(frame),/Search results.*transparent canvas on #181818/)
+  await frame.setContent('<style>html,body{background:white;color:#1b2137}</style>'+markup)
+  assert.equal(await checkCanvas(frame),'')
+  await frame.setContent('<p style="color:white">White on a clear canvas</p>')
+  assert.match(await checkCanvas(frame),/transparent canvas on #ffffff/)
+  await frame.setContent('<p style="color:#111;background:linear-gradient(red,black)">Inspect the artwork</p>')
+  assert.match(await checkCanvas(frame),/manual review/)
+  await shell.close()
   for(const width of [320,768,1024,1440]) {
     const page=await browser.newPage({viewport:{width,height:850}, reducedMotion:'reduce',offline:true})
     page.setDefaultTimeout(4000)
@@ -21,6 +35,7 @@ try {
     const visit=async file=>page.goto(new URL('../'+file,import.meta.url).href)
     await visit('examples/fieldwork.html')
     await fits(page)
+    assert.equal(await checkCanvas(page),'')
     await page.keyboard.press('Tab')
     assert.equal(await page.evaluate(()=>document.activeElement.id),'saved')
     await page.keyboard.press('Enter')
@@ -106,6 +121,19 @@ try {
       if(format==='CSS')assert.equal(output,css(expected))
       else assert.deepEqual(JSON.parse(output),expected)
     }
+    await page.locator('[data-view="context"]').click()
+    await page.locator('#query').fill('dashboard typography')
+    await page.locator('#results').getByText(/Dashboard or procurement/).first().waitFor()
+    assert.match(await page.locator('#results').innerText(),/Choose type by what it must do/)
+    assert.equal(await page.locator('#results table tbody tr').count(),10)
+    await fits(page)
+    await page.locator('[data-query="embedded contrast"]').click()
+    assert.match(await page.locator('#results').innerText(),/checkCanvas/)
+    await page.locator('#limit').focus()
+    await page.keyboard.press('Home')
+    assert.equal(await page.locator('#results article').count(),0)
+    await page.keyboard.press('End')
+    assert.equal(await page.locator('#results article').count(),1)
     await page.locator('[data-view="source"]').click()
     await page.locator('#file').selectOption('skills/cadence-ui/SKILL.md')
     assert.equal(await page.locator('#code').textContent(),readFileSync(new URL('../skills/cadence-ui/SKILL.md',import.meta.url),'utf8').replaceAll('\r\n','\n'))

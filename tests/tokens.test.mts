@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -62,10 +62,36 @@ test('CLI reads from another directory, round trips JSON, refuses overwrite',()=
     assert.equal(run(...args).status,0)
     const saved=readFileSync(target,'utf8')
     assert.equal(JSON.parse(saved).type.body,17)
-    assert.match(run('check',target).stdout,/19 declared/)
+    const check=run('check',target)
+    assert.equal(check.status,0)
+    assert.equal(check.stdout,'')
+    assert.equal(check.stderr,'')
+    const report=run('check',target,'--verbose')
+    assert.equal(report.status,0)
+    assert.equal(report.stderr,'')
+    assert.equal(report.stdout.match(/meets /g)?.length,19)
+    assert.match(report.stdout,/19 declared colour pairs passed/)
+    assert.equal(run('check',target,'--verbose','--verbose').status,2)
+    assert.equal(run('check',target,'--unknown').status,2)
     assert.equal(run('css',target).stdout,css(JSON.parse(saved)))
     assert.equal(run(...args).status,2)
     assert.equal(readFileSync(target,'utf8'),saved)
+  } finally {rmSync(folder,{recursive:true,force:true})}
+})
+
+test('CLI check reports only failing pairs in stable order',()=>{
+  const folder=mkdtempSync(join(tmpdir(),'cadence-test-'))
+  try {
+    const target=join(folder,'invalid.json')
+    const t=generate(catalogue[0])
+    t.colours.text=t.colours.canvas
+    writeFileSync(target,JSON.stringify(t))
+    const check=run('check',target)
+    assert.equal(check.status,2)
+    assert.equal(check.stdout,'')
+    assert.match(check.stderr,/text\/canvas.*below 4\.5\r?\ntext\/surface.*below 4\.5/)
+    assert.doesNotMatch(check.stderr,/meets|passed|Valid token structure/)
+    assert.equal(run('check',target).stderr,check.stderr)
   } finally {rmSync(folder,{recursive:true,force:true})}
 })
 
@@ -73,7 +99,7 @@ test('CLI failure, usage and contrast statuses are distinct',()=>{
   assert.equal(run('contrast','#000000','#ffffff').status,0)
   assert.equal(run('contrast','#705efa','#ffffff').status,1)
   for(const args of [['make','missing'],['make','pop','--base'],['make','studio','--format','js'],
-    ['make','console','--brand','#fff'],['contrast','red','white'],['list','all']])
+    ['make','console','--brand','#fff'],['contrast','red','white'],['list','all'],['check']])
     assert.equal(run(...args).status,2)
 })
 

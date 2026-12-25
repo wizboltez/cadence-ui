@@ -5,34 +5,24 @@ description: Design, implement or review web UI and UX. Use for responsive produ
 
 # Cadence UI
 
-Start with the decision a person needs to make. Give the part that helps them make it the most visual weight.
+First identify the product, audience, task, first thing to notice and intended feeling. Inspect existing components. Choose a layout, type, palette, icon family and motion that serve those needs. Preserve brand, edits, contracts and scope.
 
-## Set the scope
+- Review only. Rank findings by impact, effort, risk and confidence. Give evidence, a fix and a check. Never edit.
+- Design or tokens only. Deliver the requested artifact.
+- Build or improve. For whole products map routes, actions and return paths. Distinguish observed screens from proposals. Label sample data.
 
-- Review only. Rank issues by impact, effort and confidence. Give evidence, a focused fix and a check. No edits.
-- Design or tokens only. Return the requested artifact. Keep narrow changes narrow.
-- Build or improve. Inspect the existing flow, components and constraints. Preserve brand, contracts and user edits. For a whole product, map routes, actions and return paths. Distinguish observed screens from proposals.
+## Context management
 
-## Read on demand
+Keep these rules and task requirements. Search first. Read matching sections only. Reuse until changed. Skip guides for simple fixes. Prefer one specific guide, two for distinct needs, three maximum for broad redesigns.
 
-Skip guides for simple fixes. Otherwise open the closest match. Add another only for a separate unresolved decision. Borrow the useful behaviour or visual relationship behind a reference. Keep the project’s identity.
+For unresolved decisions run `node scripts/cadence.mts context "specific UI terms" --state FILE` from this folder with a fresh temporary path per task. Reuse that path across queries. Add `--index` only to inspect matches. With no compatible Node (22.18+), search headings in `references/` for feeds, chat, threads, media, workspace, surfaces, direction, visual system, behaviour, tokens or review.
 
-- [Feeds and photos · LinkedIn, Instagram](references/feeds.md)
-- [Chat and channels · WhatsApp, Discord](references/chat.md)
-- [Discussion threads · Reddit](references/threads.md)
-- [Video and listening · YouTube, Spotify](references/media.md)
-- [Workspaces · GitHub, Linear](references/workspace.md)
-- [Other layouts and density](references/surfaces.md)
-- [Art direction](references/direction.md)
-- [Brand, type and icons](references/visual-system.md)
-- [Theme generation](references/tokens.md)
-- [States and motion](references/behaviour.md)
-- [Detailed audit](references/review.md)
+Allow 500 core tokens, 1500 references, 500 search results and 300 validation. Filter logs. Run `check FILE` for generated tokens. Return failed checks only.
 
 ## Compose and verify
 
-Use realistic content lengths. When open, compare two reading orders. Lead with the task, group by alignment and spacing, and give one useful detail personality. Keep repeated actions fast and stable. Avoid filler cards and invented metrics.
+Borrow behaviour, retain identity. Compare reading orders when open. Group by spacing, use realistic content and give one detail personality. Avoid filler cards and invented metrics.
 
-For builds, use semantic controls with visible focus and feedback. Check the main action, keyboard, empty, loading, success and recovery states where relevant. Render at requested widths, otherwise narrow and wide. Inspect contrast, wrapping and reduced motion. Run focused checks, fix regressions and retest.
+Reuse or generate semantic tokens. Build accessible controls with visible focus. Test keyboard, screen readers where available, loading, empty, success and recovery. Render requested widths or 320, 768, 1024 and 1440px. Check wrapping and reduced motion. Pair text with actual backgrounds, including light and dark hosts. Use `checkCanvas(page)` from `scripts/canvas.mts` with Playwright when available. Inspect visually, fix and retest.
 
-Briefly report the key decision, checks and limits. Label sample data. Avoid dumping guides, logs or unchanged code.
+Briefly report the key decision and any limits or unverified checks.

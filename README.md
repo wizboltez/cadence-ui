@@ -50,7 +50,33 @@ Open the target project in Codex and try a prompt. See [Codex skill locations](h
 
 The agent reads only the guides relevant to the request. It can use an existing design system, adapt a starting direction or propose a new one. The scripts calculate values. Judging a rendered interface still requires looking at it and trying it.
 
-The version 0.2 entry file uses 476 tokens, down from 996 in version 0.1. A single product guide adds 187 to 220 tokens. These file counts use OpenAI o200k_base with LF line endings, including frontmatter. They exclude task inputs, generated output, tools and host formatting.
+## Context budget
+
+Try the offline **Context** tab. Enter `dashboard typography` or `embedded contrast` and adjust the reference limit. The preview uses the same section ranking as the command line. Each preview query starts fresh.
+
+| Content | Budget | Enforcement |
+| --- | ---: | --- |
+| Core instructions | 500 | Count the complete entry file including frontmatter at build time. Reject oversize edits. Keep mandatory instructions and the user's constraints outside retrieval. |
+| Reference sections | 1,500 | Select whole sections. Prefer one, use two for distinct decisions and cap broad work at three across a task. |
+| Search results | 500 | Only the optional `--index` list uses this allowance. Suppress repeated matches. |
+| Validation output | 300 | Default checks stay silent on success. Deduplicate and bound each failure report. Reserve the same total for the final tool summary. |
+
+Run from `skills/cadence-ui` with Node 22.18+. Reuse a fresh temporary path outside the project for one task. Omit `--state` for a single independent query.
+
+```powershell
+$state = Join-Path $env:TEMP ("cadence-" + [guid]::NewGuid() + ".json")
+node scripts/cadence.mts context "dashboard typography" --index --state $state
+node scripts/cadence.mts context "dashboard typography" --state $state
+node scripts/cadence.mts context "embedded contrast" --limit 180 --state $state
+```
+
+The index maps topic words to Markdown headings. Search opens only matching guides in the local script. Rank sections by weighted matching terms per token, giving uncommon terms more weight. Skip repeated concepts, near duplicates and sections that exceed the allowance. An empty response means nothing new matched within budget. State records section identifiers, content fingerprints and usage. Keep a separate state for each task. It stores no prompts or source excerpts. An edited section is eligible again and consumes remaining budget. A renamed heading needs reindexing.
+
+Version 0.3 uses 478 core tokens. In a dashboard typography task, two complete v0.2 guides plus the core cost 2,145 tokens. The two selected sections plus the new core cost 1,096. This comparison assumes both old guides were opened in full. A chat-only task can cost about the same as before. Counts use o200k_base with LF line endings. They exclude prompts, tool wrappers, implementation files and generated output. Tooling cannot control host inference caching or total model usage. Search runs offline without an embedding model.
+
+## Review the rendered page
+
+Import `checkCanvas` from [canvas.mts](skills/cadence-ui/scripts/canvas.mts) in a Node test and call `assert.equal(await checkCanvas(page), '')` after the visible content settles. Repeat for relevant frames. The check combines computed sRGB layers, considers font size and weight, and tests transparent backgrounds on white and dark hosts. Review imagery and effects manually. Check overlapping layers, SVG, pseudo-elements, form fields and focus rings visually. See [browser tests](tests/browser.mjs) for an example of dark text disappearing in an embedded viewer.
 
 ## Run the tools directly
 
@@ -71,7 +97,7 @@ The brand seed stays at step 500. On a light canvas a yellow button can lose its
 - Run `npm test` for colour math, token validation, CLI behaviour and skill wiring. Run `npm run preview` after editing any file you want included in the review page.
 - Optional browser checks require Playwright and Chromium. Install them in a development environment with `npm install --no-save --package-lock=false playwright` and `npx playwright install chromium`, or set `CHROME_BIN` to a local Chrome executable. Run `npm run test:browser`. No browser dependency is needed to use the skill.
 - To add a direction, use an existing catalogue entry as the schema. Give it a distinct use case, a composition decision, paired fonts, an icon family, a scale and role colours. Update the token guide and coverage tests. Try the same brief at two widths before adopting it.
-- To add a guide, link it directly from the entry file. Keep project documentation, examples and evaluations outside the installable folder.
+- For a new guide, add its heading topics to [the index builder](tools/index-context.mjs). After editing the core or references, run `node tools/index-context.mjs PATH_TO_O200K_BASE.tiktoken` against a local copy of the standard o200k_base ranks. The builder verifies its checksum. Only the measured lengths and digests ship with the index. Changed passages use a conservative UTF-8 byte bound until reindexed. Run the tests and regenerate the review page.
 
 ## Limits and technical standards
 

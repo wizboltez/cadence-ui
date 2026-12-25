@@ -81,6 +81,30 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 #guide{margin-top:1rem}
 #guide p{margin:.55rem 0}
 #guide code{overflow-wrap:anywhere}
+#query,#limit{display:block;width:100%;min-width:0}
+#limit{margin:.5rem 0;accent-color:var(--black)}
+#suggestions{gap:.4rem;margin:.75rem 0 1.4rem}
+#suggestions button{padding:.3rem .6rem;font-size:.82rem;min-height:34px}
+#usage{font-size:1rem;font-weight:650}
+#results article{margin-top:1.25rem;overflow-wrap:anywhere}
+#results p,#results pre,#results ul,#results ol{margin:.75rem 0}
+#results pre{font-size:.85rem;background:#f7f7f4;border:0;padding:1rem;border-radius:.5rem}
+#results li{margin:.45rem 0}
+#results table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left;line-height:1.45}
+#results th,#results td{vertical-align:top;padding:.7rem .5rem;border-bottom:1px solid var(--rule)}
+#results th{background:#f4f5ef}
+#results td:first-child{font-weight:600}
+#results code{font:normal .88em var(--mono);background:#f4f5ef;padding:1px 3px}
+#results article+article{margin-top:2rem}
+#results .path{margin:0}
+#results h3{margin:.6rem 0;border-bottom:1px solid var(--rule);padding-bottom:.7rem}
+@media(max-width:35rem){
+ #results table,#results tbody,#results tr,#results td{display:block}
+ #results thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ #results td{padding:.2rem 0;border:none}
+ #results td+td:before{content:attr(data-label) ' · ';font-weight:600}
+ #results tr{padding:.65rem 0;border-bottom:1px solid var(--rule)}
+}
 @media(max-width:48rem){
  .grid{grid-template-columns:100%}
  header .row{padding-top:1rem;gap:.65rem}
@@ -92,7 +116,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
  #viewmode{display:none}
  .swatches span{font-size:.65rem}
 }
-@media(max-width:25rem){nav svg{display:none}.version{font-size:.64rem}.swatches span:nth-child(even){font-size:0}}
+@media(max-width:28rem){nav svg{display:none}}
+@media(max-width:25rem){nav button,nav button[aria-pressed=true]{font-size:.8rem}.version{font-size:.64rem}.swatches span:nth-child(even){font-size:0}}
 </style>
 </head>
 <body>
@@ -100,11 +125,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 <div class="wrap row">
   <div class="identity">
     <svg viewBox="0 0 40 40" fill="none" stroke-width="5.8" aria-hidden="true"><path d="M30 8A16 16 0 1 0 30 32" stroke="#f04b27"/><path d="M35 14A10 10 0 1 0 35 26" stroke="#191a18"/></svg>
-    <h1>Cadence UI</h1><span class="version">v0.2.0</span>
+    <h1>Cadence UI</h1><span class="version">v0.3.0</span>
   </div>
   <nav aria-label="Review skill">
     <button data-view="examples" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18M8 8V17"/></svg>Examples</button>
     <button data-view="theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="11" r="5"/><circle cx="13" cy="11" r="5"/><circle cx="10" cy="6" r="5"/></svg>Theme lab</button>
+    <button data-view="context" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13L18 18"/></svg>Context</button>
     <button data-view="source" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 5L1 10L6 15M14 5L19 10L14 15M12 2L8 18"/></svg>Skill files</button>
   </nav>
 </div>
@@ -155,9 +181,28 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
     </div>
   </div>
 </section>
+<section id="context" hidden>
+  <h2>Context</h2>
+  <p class="subtle">Each search starts a fresh task. Cadence ranks matches by relevance per token and picks up to three whole sections. Each pick must cover a new term.</p>
+  <div class="grid">
+    <div class="panel">
+      <label for="query">Search the guides</label>
+      <input id="query" type="text" value="dashboard typography" autocomplete="off">
+      <div class="actions" id="suggestions" role="group" aria-label="Suggested searches"></div>
+      <label class="row" for="limit">Reference budget <output id="allowance" for="limit"></output></label>
+      <input id="limit" type="range" min="0">
+      <hr>
+      <p class="subtle">The core instructions use <span class="coreCount"></span> tokens separately. Counts use o200k_base.</p>
+    </div>
+    <div class="panel">
+      <p id="usage" role="status"></p>
+      <div id="results"></div>
+    </div>
+  </div>
+</section>
 <section id="source" hidden>
   <h2>Inside the skill</h2>
-  <p class="subtle">The entry file takes 476 tokens. One optional product guide adds 187 to 220 tokens. Counts use o200k_base. The demos, tests and evaluation briefs stay outside the installed skill.</p>
+  <p class="subtle">The entry file takes <span class="coreCount"></span> tokens with o200k_base. See Context for the cost of each selected section. The demos, tests and evaluation briefs stay outside the installed skill.</p>
   <details id="guide"><summary>Try it in a project</summary>
     <p>Copy the complete <code>skills/cadence-ui</code> folder from the repository into your project's <code>.agents/skills/</code> directory. See README.md for the commands.</p>
     <p><code>Use $cadence-ui to redesign this comparison for a buyer on a phone. Keep the brand and existing behaviour. Test the smallest screen.</code></p>
@@ -261,6 +306,74 @@ $('try').onclick=()=>{
 $('exportCSS').onclick=()=>save(css(t),t.direction+'.css')
 $('exportJSON').onclick=()=>save(JSON.stringify(t,null,2)+'\n',t.direction+'.json')
 reset()
+const catalog=JSON.parse(files[root+'assets/context.json'])
+const loadGuide=name=>files[root+'references/'+name+'.md']
+/* RETRIEVAL */
+for(const el of all('.coreCount'))el.textContent=catalog.core.tokens
+const query=$('query'),limit=$('limit'),results=$('results')
+limit.value=limit.max=catalog.context_budget.references
+// Render the limited Markdown used by these bundled guides without injecting HTML.
+function showPassage(article,body) {
+  function append(parent,tag,value) {
+    const el=document.createElement(tag)
+    parent.append(el)
+    if(value)for(const part of value.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').split(/(\*\*.+?\*\*|`[^`]+`)/g)){
+      if(part.startsWith('**'))append(el,'strong',part.slice(2,-2))
+      else if(part.startsWith('`'))append(el,'code',part.slice(1,-1))
+      else el.append(part)
+    }
+    return el
+  }
+  for(const block of body.trim().split(/\n\n+/)){
+    const lines=block.split('\n')
+    if(block.startsWith('|') && /^\|\s*---/.test(lines[1])){
+      const table=append(article,'table'),head=append(append(table,'thead'),'tr'),rows=append(table,'tbody')
+      const cells=line=>line.slice(1,-1).split('|').map(x=>x.trim())
+      const labels=cells(lines[0])
+      for(const label of labels)append(head,'th',label).scope='col'
+      for(const line of lines.slice(2)){
+        const row=append(rows,'tr')
+        cells(line).forEach((v,i)=>append(row,'td',v).dataset.label=labels[i])
+      }
+    }else if(block.startsWith('```'))append(article,'pre').textContent=lines.slice(1,-1).join('\n')
+    else if(/^(-|\d+\.) /.test(block)){
+      const list=append(article,block[0]==='-'?'ul':'ol')
+      for(const line of lines)append(list,'li',line.replace(/^(-|\d+\.) /,''))
+    }else append(article,'p',block.replace(/^> /,''))
+  }
+}
+function retrieve(){
+  const term=query.value.trim(),budget=Number(limit.value)
+  const ranked=search(term),chosen=select(ranked,budget)
+  const used=chosen.reduce((sum,c)=>sum+c.tokens,0)
+  $('allowance').textContent=budget+' tokens'
+  for(const b of all('[data-query]'))b.setAttribute('aria-pressed',b.dataset.query===term)
+  $('usage').textContent=chosen.length+' of 3 sections · '+used+' of '+budget+' reference tokens'
+  results.replaceChildren()
+  if(!chosen.length){
+    results.textContent=!term?'Enter a topic or choose a suggestion.':!ranked.length?
+      'No matching sections. Try another topic.':'Increase the budget to at least '+Math.min(...ranked.map(c=>c.tokens))+' tokens for a match.'
+  }
+  for(const c of chosen){
+    const section=document.createElement('article')
+    const meta=document.createElement('div');meta.className='row'
+    const path=document.createElement('span');path.className='path';path.textContent=c.id
+    const charge=document.createElement('span');charge.className='ratio';charge.textContent=c.tokens+' tokens'
+    meta.append(path,charge)
+    const title=document.createElement('h3');title.textContent=catalog.sections.find(e=>e.id===c.id).heading
+    section.append(meta,title)
+    showPassage(section,c.body.slice(c.body.indexOf('\n')+1))
+    results.append(section)
+  }
+}
+for(const term of ['dashboard typography','chat drafts','embedded contrast','gallery','conference']){
+  const button=document.createElement('button')
+  button.textContent=button.dataset.query=term
+  button.onclick=()=>{query.value=term;retrieve()}
+  $('suggestions').append(button)
+}
+query.oninput=limit.oninput=retrieve
+retrieve()
 for(const path of Object.keys(files))$('file').add(new Option(path.replace(root,''),path))
 function showFile(){
   const path=$('file').value

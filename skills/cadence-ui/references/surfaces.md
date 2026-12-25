@@ -1,16 +1,40 @@
 # Compose around the work
 
-Choose the row that matches the current screen. A shop's order history behaves like a data tool. Its product detail behaves like a catalogue.
+Choose the pattern for the current screen. A shop's order history behaves like a data tool. Its product detail behaves like a catalogue.
 
-| Surface | Start with | Design for the second visit | Narrow layout |
-| --- | --- | --- | --- |
-| Dashboard or procurement | Decision, time range, units, comparable rows and the exception | Preserve filters, position, selection and sort. Show when data changed. | Retain identity, status, key number and action. Reveal optional fields inline. |
-| Developer tool | Active environment, last operation, failing step and exact message | Preserve query and log context. Separate safe retries from destructive actions. | Wrap prose. Give code its own labelled scroll region and an accessible copy action. |
-| Store or booking | Product in use, price, selected variant, availability and commitment | Retain variant and basket. State delivery, fees and cancellation before confirmation. | Keep total and selected option together. Ensure sticky actions never obscure choices. |
-| Conference or launch | Name, concrete promise, when, where, access and one next step | Surface programme or updates without replaying an introduction. | Preserve date, timezone, place and status before large decorative artwork. |
-| Portfolio or editorial | Lead with the work, author role and one sharp caption | Support jump links, sequential browsing and stable reading position. | Preserve the important crop. Give long titles room to reflow. |
-| Camera, gallery or maker | Canvas, prompt and immediate action | Keep progress, last output and undo within reach. | Keep capture reachable. Offer a file alternative when camera access fails. |
-| Form or settings | Group by a user's question. Show a sensible current value. | Make changed, saved, unsaved and failed states distinguishable. | Order label, input, hint and error together. Keep the focused field above the software keyboard. |
+## Dashboard or procurement
+
+Show the decision, time range, units, comparable rows and exceptions. Preserve filters, position, selection and sort. Show when data changed. On narrow screens, retain identity, status, key number and action. Reveal optional fields inline.
+
+For a supplier comparison, lead with comparable landed costs, exceptions and deadlines. Try Manrope, muted navy and slate, Lucide outlines and restrained row changes. Keep quantity, currency and tax assumptions visible.
+
+## Developer tool
+
+Show the active environment, last operation, failing step and exact message. Preserve query and log context. Separate safe retries from destructive actions. On narrow screens, wrap prose. Give code its own labelled scroll region and an accessible copy action.
+
+## Store or booking
+
+Show the product in use, price, selected variant, availability and commitment. Retain variant and basket. State delivery, fees and cancellation before confirmation. On narrow screens, keep the total and selected option together. Ensure sticky actions never obscure choices.
+
+## Conference or launch
+
+Start with name, concrete promise, when, where, access and one next step. Surface programme or updates without replaying an introduction. On narrow screens, preserve date, timezone, place and status before large decorative artwork.
+
+For a community conference, carry supplied colours and event marks into an editorial headline and schedule. Try DM Serif Display if approved. Use a single energetic reveal, then let attendees scan times immediately.
+
+## Portfolio or editorial
+
+Lead with the work, author role and one sharp caption. Support jump links, sequential browsing and stable reading position. On narrow screens, preserve the important crop. Give long titles room to reflow.
+
+## Camera, gallery or maker
+
+Start with canvas, prompt and immediate action. Keep progress, last output and undo within reach. On narrow screens, keep capture reachable. Offer a file alternative when camera access fails.
+
+For a social colour hunt, let the photos and target hue lead. Try Bricolage Grotesque, Phosphor Duotone and a brief capture response. Keep photo cells stable and controls legible against every target colour.
+
+## Form or settings
+
+Group fields by the user's question. Show the current value. Distinguish unsaved edits, successful saves and failed attempts. On narrow screens, order label, input, hint and error together. Keep the focused field above the software keyboard.
 
 ## Determine density from content
 

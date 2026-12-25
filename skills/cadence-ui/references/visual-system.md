@@ -15,6 +15,9 @@ Start with the project's fonts. Typeset the longest title, a small label, an amo
 | Cultural programme | Fraunces + DM Sans | Soft display shapes carry a poster. Keep times tabular and stable when switching days. |
 | Gallery or atelier | Bodoni Moda + Manrope | Hairlines reward large scale and contrast. Test small screens and avoid text over textured imagery. |
 | Bold release | Archivo Black + Work Sans | Use a short, compact title and light surrounding space. Long all-caps instructions quickly become tiring. |
+| Minimal | Plus Jakarta Sans throughout | Separate headings by size and weight. Check that compact numeric labels stay distinct. |
+| Y2K | Space Grotesk + Space Mono | Reserve mono for short labels and scores. Check wrapping before using it for prose. |
+| Luxury | Cormorant Garamond + Outfit | Give the headline room to breathe. Keep fine strokes off busy photos. |
 
 Try 1.1–1.2 type ratios for dense work and 1.25–1.35 for expressive pages. Use rem sizes with normal browser scaling. Keep body leading near 1.45–1.65 and test tighter display lines with accents and descenders. Constrain prose to roughly 55–75 characters when space allows. Keep metadata readable. Balance short titles and allow content to grow vertically. Use tabular figures for comparable numbers. Match optical cap height before mixing faces.
 
