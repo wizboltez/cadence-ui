@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { generate, css } from '../skills/cadence-ui/scripts/tokens.mts'
 import { checkCanvas } from '../skills/cadence-ui/scripts/canvas.mts'
 import { testPublic } from './public.mjs'
+import {budget, search, select} from '../skills/cadence-ui/scripts/context.mts'
 import '../tools/preview.mjs'
 
 const {chromium} = createRequire(import.meta.url)('playwright')
@@ -129,6 +130,14 @@ try {
     assert.match(await page.locator('#results').innerText(),/Choose type by what it must do/)
     assert.equal(await page.locator('#results table tbody tr').count(),10)
     await fits(page)
+    for(const button of await page.locator('button[data-query]').all()){
+      const query=await button.getAttribute('data-query')
+      const expected=select(search(query),budget.references)
+      await button.click()
+      assert.deepEqual(await page.locator('#results .path').allTextContents(),expected.map(c=>c.id))
+      assert.ok(expected.length>0 && expected.length<=3)
+      await fits(page)
+    }
     await page.locator('[data-query="embedded contrast"]').click()
     assert.match(await page.locator('#results').innerText(),/checkCanvas/)
     await page.locator('#limit').focus()
