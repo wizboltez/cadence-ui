@@ -47,6 +47,26 @@ test('routing distinguishes three product decisions and narrow, multi-part reque
   assert.deepEqual(select(results,results[0].tokens-1),[])
   assert.equal(select(results,results[0].tokens).length,1)
 })
+test('decisions route to their own guides without using spare slots for unrelated matches',()=>{
+  const ids=(q:string)=>pick(q).map(x=>x.id).sort()
+  for(const [brief,section] of [
+    ['Analysis and planning','plan'],
+    ['Brand visual identity','visual-system/identity'],
+    ['Page transitions and scroll effects','behaviour/motion'],
+    ['Technical SEO','public/seo'],
+    ['Search engine optimisation and structured data','public/seo'],
+    ['Search results in a private workspace','workspace'],
+    ['Technical console','surfaces/developer'],
+    ['High-craft website','public/showcase'],
+    ['MotionSites cinematic walk-in tour','public/cinematic'],
+    ['scroll story','public/cinematic']
+  ]) assert.deepEqual(ids(brief),[section],brief)
+  assert.deepEqual(ids('Implementation in React Next.js with Tailwind'),['engineering','engineering/react'])
+  assert.deepEqual(ids('premium Awwwards landing page with motion and SEO'),
+    ['behaviour/motion','public/seo','public/showcase'])
+  assert.deepEqual(ids('Plan a checkout'),['plan','surfaces/store'])
+  assert.deepEqual(ids('brand guidelines'),['visual-system/identity'])
+})
 test('same relevance prefers cheaper guidance, repeated and nearly identical content is skipped',()=>{
   const template=catalog.sections[0]
   const entries=['long','short','variant'].map((id,i)=>({...template,id,heading:id,terms:i===2?'other':'target'}))
