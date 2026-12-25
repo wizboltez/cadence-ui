@@ -3,6 +3,7 @@ import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { generate, css } from '../skills/cadence-ui/scripts/tokens.mts'
 import { checkCanvas } from '../skills/cadence-ui/scripts/canvas.mts'
+import { testPublic } from './public.mjs'
 import '../tools/preview.mjs'
 
 const {chromium} = createRequire(import.meta.url)('playwright')
@@ -10,6 +11,7 @@ const profiles = JSON.parse(readFileSync(new URL('../skills/cadence-ui/assets/di
 const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined})
 const problems=[]
 try {
+  await testPublic(browser)
   const shell=await browser.newPage({offline:true})
   await shell.setContent('<body style="background:#181818"><iframe></iframe>')
   const frame=shell.frames()[1]
