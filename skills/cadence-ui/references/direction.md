@@ -4,8 +4,6 @@ Write one sentence for yourself. “A [person] opens this to [task]. They need t
 
 ## With references
 
-For an expressive public site, compose a complete still frame before motion. Carry one visual idea into a working example farther down the page. If discoverability matters, keep the title, heading and links descriptive and the main text readable without the animation.
-
 Identify what recurs across references. Measure the relationship between headline and body, silhouette of the main subject, proportion of filled space, horizon or baseline, temperature of neutrals, image crop and edge treatment. Distinguish those relationships from incidental content. Keep supplied identity assets and follow explicit placement constraints. Use original content and permitted assets.
 
 Example — two prints show giant condensed lettering, a single cutout and registration marks. Carry the tight line breaks and the overlap of object and title into an event masthead. Use the registration marks as time ticks only if they help reading. Leave ticket terms and form controls calm.

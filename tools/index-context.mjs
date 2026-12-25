@@ -15,8 +15,8 @@ const hints = {
   'chat': [['','chat inbox messaging messenger messages whatsapp discord channels conversation conversations composer unread drafts']],
   'direction': [
     ['brief','brief personality audience art direction mood premium rich modern'],
-    ['inspiration','inspiration references reference screenshot screenshots awwwards hero seo'],
-    ['composition','composition landing branding visual concept expressive storytelling'],
+    ['inspiration','inspiration references reference screenshot screenshots moodboard'],
+    ['composition','composition concept expressive storytelling'],
     ['simplify','simplify clutter generic template filler decorative decoration']
   ],
   'engineering': [
@@ -27,6 +27,11 @@ const hints = {
   'feeds': [['','feed feeds linkedin instagram stream post posts timeline stories']],
   'media': [['','media video audio playback play listen youtube spotify player podcast']],
   'plan': [['','analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence']],
+  'public': [
+    ['showcase','showcase awwwards landing marketing hero highcraft campaign homepage immersive webgl gsap'],
+    ['cinematic','cinematic motionsites scrollstory scrollytelling walkthrough walkin storyboard scrubbing scrub storytellingfilm'],
+    ['seo','seo metadata canonical indexing indexable searchengine crawlable discoverability discoverable sitemap schema jsonld noindex robots opengraph']
+  ],
   'review': [
     ['evidence','evidence observations assumptions'],
     ['hierarchy','hierarchy legibility critique polish audit review alignment'],

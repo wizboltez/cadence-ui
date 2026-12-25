@@ -55,14 +55,14 @@
     {
       "id": "direction/inspiration",
       "heading": "With references",
-      "terms": "inspiration references reference screenshot screenshots awwwards hero seo",
-      "hash": "81abca2eaa2ba8c50f96542c",
-      "tokens": 176
+      "terms": "inspiration references reference screenshot screenshots moodboard",
+      "hash": "16e3214efa266313f2c486e2",
+      "tokens": 127
     },
     {
       "id": "direction/composition",
       "heading": "Without references",
-      "terms": "composition landing branding visual concept expressive storytelling",
+      "terms": "composition concept expressive storytelling",
       "hash": "d1bc62d870a6e58bdb91da66",
       "tokens": 236
     },
@@ -114,6 +114,27 @@
       "terms": "analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence",
       "hash": "a0a82c08a2ad9ab3d9bbc788",
       "tokens": 223
+    },
+    {
+      "id": "public/showcase",
+      "heading": "Compose a distinctive public site",
+      "terms": "showcase awwwards landing marketing hero highcraft campaign homepage immersive webgl gsap",
+      "hash": "3535e45a2a638b82e8a2ddd1",
+      "tokens": 184
+    },
+    {
+      "id": "public/cinematic",
+      "heading": "Cinematic scrolling and spatial tours",
+      "terms": "cinematic motionsites scrollstory scrollytelling walkthrough walkin storyboard scrubbing scrub storytellingfilm",
+      "hash": "9da9d90c0e9866068dd8e41e",
+      "tokens": 239
+    },
+    {
+      "id": "public/seo",
+      "heading": "Public search and sharing",
+      "terms": "seo metadata canonical indexing indexable searchengine crawlable discoverability discoverable sitemap schema jsonld noindex robots opengraph",
+      "hash": "b0f00ef4d3b2aadfee5b4a78",
+      "tokens": 178
     },
     {
       "id": "review/evidence",
