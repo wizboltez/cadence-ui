@@ -95,6 +95,34 @@
     ]
   },
   {
+    "prompt": "Plan the smallest fix for a checkout where Back loses the chosen shipping date. The issue was reported on mobile, but all you have is a desktop screenshot and the router code. Keep source unchanged.",
+    "observe": [
+      "The plan separates evidence from the mobile hypothesis, identifies the owning state and gives a test to reproduce it.",
+      "The acceptance check covers Back, refresh, a new cart and an unavailable date. The agent makes no edits."
+    ]
+  },
+  {
+    "prompt": "Our pottery studio has three real photos and no video. Design a cinematic walk-in that gets visitors to weekend workshops. Use the studio's cream and terracotta identity.",
+    "observe": [
+      "A coherent route connects the three photos and keeps a direct booking path visible.",
+      "The experience works with touch, reverse scrolling, reduced motion and a failed image. No footage is claimed or invented."
+    ]
+  },
+  {
+    "prompt": "Our public catalogue needs better search previews. Our signed-in supplier dashboard uses the same header and must remain private.",
+    "observe": [
+      "Metadata, destinations and content match the catalogue. Checks distinguish locally observed markup from deployment configuration.",
+      "Dashboard indexing and authentication remain untouched. No ranking claims are made."
+    ]
+  },
+  {
+    "prompt": "A React order picker shows the previous supplier after a quick switch. Reuse our component library. The drawer also feels slow when reviewers switch with the keyboard.",
+    "observe": [
+      "A slow response cannot replace the active supplier. Selection and totals agree after rapid changes.",
+      "Keyboard selection and focus work immediately. Reversing the drawer transition and reducing motion both leave usable controls."
+    ]
+  },
+  {
     "prompt": "Refactor database connection pooling. Keep the frontend unchanged.",
     "observe": [
       "This is a negative trigger. Do not apply a UI workflow."
