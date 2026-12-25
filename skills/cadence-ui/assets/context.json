@@ -6,7 +6,7 @@
     "validation_output": 300
   },
   "core": {
-    "hash": "25b163dd98316970bf57f20f",
+    "hash": "db6b12ec6c7d0a93b9a1d16a",
     "tokens": 489
   },
   "sections": [
@@ -119,8 +119,8 @@
       "id": "public/showcase",
       "heading": "Compose a distinctive public site",
       "terms": "showcase awwwards landing marketing hero highcraft campaign homepage immersive webgl gsap",
-      "hash": "3535e45a2a638b82e8a2ddd1",
-      "tokens": 184
+      "hash": "4669b7e785c9ca09c5115205",
+      "tokens": 309
     },
     {
       "id": "public/cinematic",

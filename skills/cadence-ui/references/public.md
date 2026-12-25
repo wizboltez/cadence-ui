@@ -1,10 +1,10 @@
 # Compose a distinctive public site
 
-Choose the one thing a visitor should remember. Build the opening frame around a real demonstration, product image or original piece of artwork. Set the headline, action and focal point together at both extreme widths. Keep the message and action usable before animation or media load.
-
-Carry that idea through the page. Show the promise, a working example, evidence, then the next decision. A conference poster's timeline can become the actual schedule. Remove a decorative section if it contributes no new information. Avoid invented endorsements, awards and metrics.
-
-Use owned or licensed media with deliberate crops, alt text and a fallback. Start from a complete static frame. Introduce 3D or scroll effects only if they explain something. Keep native navigation and scrolling usable, pause offscreen work, clean up on route changes and show a poster if rendering fails. Test keyboard, touch, reduced motion and a failed asset.
+1. Define who is visiting, the next decision, what would convince them and which assets exist. Respect supplied examples and brand rules. Search by public category terms. Keep confidential briefs private.
+2. Search [Awwwards](https://www.awwwards.com/websites/) for the same product type and conversion goal. Pair a category such as events or photography with a task such as registration or browsing. Open two contrasting entries and visit the linked sites. Inspect actual visuals at desktop and phone widths where possible. Distinguish a submitted image from the live page. If blocked or offline, use supplied evidence and say what was unavailable.
+3. Compare the focal point, headline, action, crop, type scale, section rhythm, phone reflow and what motion explains. Keep a link and one transferable decision per example. Choose one direction. State which idea you rejected and why. Recompose with original content and permitted assets.
+4. Put proof in the first frame. For software, show a real input becoming a result. For an event, pair the date and venue with registration and let artwork lead to the programme. For a photo challenge, lead with the target hue and one achievable photo. Keep business dashboards focused on the work.
+5. Continue from demonstration to evidence to the next action. Remove sections that add nothing. Avoid fabricated endorsements, awards and metrics. Test touch, keyboard, missing media, reduced motion and the conversion path. Inspect the result against the brief, fix issues and recheck.
 
 ## Cinematic scrolling and spatial tours
 
