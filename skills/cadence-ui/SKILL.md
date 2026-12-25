@@ -1,28 +1,31 @@
 ---
 name: cadence-ui
-description: Design, implement or review web UI and UX. Use for responsive product flows, visual polish, themes and accessibility. Skip backend-only work and standalone artwork.
+description: Review, plan, design or build web interfaces. Use for product flows, landing pages, brand systems, motion, accessibility and on-page SEO. Skip backend-only tasks and standalone artwork.
 ---
-
 # Cadence UI
 
-First identify the product, audience, task, first thing to notice and intended feeling. Inspect existing components. Choose a layout, type, palette, icon family and motion that serve those needs. Preserve brand, edits, contracts and scope.
+## Choose the job
 
-- Review only. Rank findings by impact, effort, risk and confidence. Give evidence, a fix and a check. Never edit.
-- Design or tokens only. Deliver the requested artifact.
-- Build or improve. For whole products map routes, actions and return paths. Distinguish observed screens from proposals. Label sample data.
+- **Review or plan** — leave source untouched. Verify findings, rank by impact, effort, risk and confidence. Separate defects from preferences. Give evidence, the smallest fix and an acceptance check.
+- **Design or tokens** — deliver only the requested artifact.
+- **Build or improve** — implement and verify. Preserve brand, user edits, contracts and scope. For whole products map routes, actions, states and return paths.
 
-## Context management
+## Decide before building
 
-Keep these rules and task requirements. Search first. Read matching sections only. Reuse until changed. Skip guides for simple fixes. Prefer one specific guide, two for distinct needs, three maximum for broad redesigns.
+Identify the audience, task, first thing to notice and intended feeling. Inspect existing components and constraints. Compare reading orders if open. Choose type, colour, spacing, icons and one distinctive detail that helps the task. Borrow behaviour while retaining identity.
 
-For unresolved decisions run `node scripts/cadence.mts context "specific UI terms" --state FILE` from this folder with a fresh temporary path per task. Reuse that path across queries. Add `--index` only to inspect matches. With no compatible Node (22.18+), search headings in `references/` for feeds, chat, threads, media, workspace, surfaces, direction, visual system, behaviour, tokens or review.
+## Select guidance
 
-Allow 500 core tokens, 1500 references, 500 search results and 300 validation. Filter logs. Run `check FILE` for generated tokens. Return failed checks only.
+Keep these rules and task requirements. Search first. Read only relevant sections. Reuse until changed. Skip guides for simple fixes. Prefer one specific section, two for distinct decisions, three maximum for broad work.
 
-## Compose and verify
+From this folder with Node 22.18+, run `node scripts/cadence.mts context "specific UI terms" --state FILE`. Reuse one fresh temporary path per task. Add `--index` to inspect matches. Without Node, search headings in `references/` by task, product or technique. Try plan, workspace, brand, typography, components, motion, showcase, cinematic, SEO, tokens or review.
 
-Borrow behaviour, retain identity. Compare reading orders when open. Group by spacing, use realistic content and give one detail personality. Avoid filler cards and invented metrics.
+Budget 500 tokens for core, 1500 for references, 500 for search results and 300 for validation. Filter logs and return failed checks only.
 
-Reuse or generate semantic tokens. Build accessible controls with visible focus. Test keyboard, screen readers where available, loading, empty, success and recovery. Render requested widths or 320, 768, 1024 and 1440px. Check wrapping and reduced motion. Pair text with actual backgrounds, including light and dark hosts. Use `checkCanvas(page)` from `scripts/canvas.mts` with Playwright when available. Inspect visually, fix and retest.
+## Build and verify
 
-Briefly report the key decision and any limits or unverified checks.
+Use semantic controls and tokens, realistic content and visible focus. Label samples and proposals. Keep frequent actions immediate. Apply SEO only to public pages intended for discovery.
+
+Run project checks. Render requested widths or 320, 768, 1024 and 1440px. Test keyboard, available screen readers, reduced motion, loading, empty, success and recovery. Inspect contrast on actual backgrounds, including dark and light hosts. Use `checkCanvas(page)` from `scripts/canvas.mts` with Playwright when available. Fix and retest within scope.
+
+Report the key decision, evidence and remaining limits.
