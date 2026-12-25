@@ -20,12 +20,13 @@ const hints = {
   ],
   'feeds': [['','feed feeds linkedin instagram stream post posts timeline stories']],
   'media': [['','media video audio playback play listen youtube spotify player podcast']],
+  'plan': [['','analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence']],
   'review': [
     ['evidence','evidence observations assumptions'],
     ['hierarchy','hierarchy legibility critique polish audit review alignment'],
     ['access','keyboard navigation accessibility screenreader readers reader responsiveness responsive zoom reflow overflow'],
     ['canvas','embedded iframe host dark light transparent canvas preview invisible unreadable contrast background'],
-    ['report','wcag targets reporting prioritise prioritize findings report severity']
+    ['report','wcag targets reporting report severity']
   ],
   'surfaces': [
     ['layout','layout layouts surface surfaces'],

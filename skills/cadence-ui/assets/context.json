@@ -81,6 +81,13 @@
       "tokens": 187
     },
     {
+      "id": "plan",
+      "heading": "Diagnose and plan a change",
+      "terms": "analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence",
+      "hash": "a0a82c08a2ad9ab3d9bbc788",
+      "tokens": 223
+    },
+    {
       "id": "review/evidence",
       "heading": "Inspect the result",
       "terms": "evidence observations assumptions",
@@ -111,7 +118,7 @@
     {
       "id": "review/report",
       "heading": "Pass 3 — measure and report",
-      "terms": "wcag targets reporting prioritise prioritize findings report severity",
+      "terms": "wcag targets reporting report severity",
       "hash": "ff80d86639820ed2f4f8eaf6",
       "tokens": 371
     },
