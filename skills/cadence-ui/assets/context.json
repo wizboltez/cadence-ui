@@ -1,0 +1,308 @@
+{
+  "context_budget": {
+    "core": 500,
+    "references": 1500,
+    "retrieval_results": 500,
+    "validation_output": 300
+  },
+  "core": {
+    "hash": "db6b12ec6c7d0a93b9a1d16a",
+    "tokens": 489
+  },
+  "sections": [
+    {
+      "id": "behaviour/flow",
+      "heading": "Design the complete interaction",
+      "terms": "behaviour behavior interactions permission permissions",
+      "hash": "ac5c4d603cb6a76ff02f108e",
+      "tokens": 49
+    },
+    {
+      "id": "behaviour/states",
+      "heading": "Map states to the user's next move",
+      "terms": "states loading empty failed failure error errors recovery retry refresh success offline pending submission",
+      "hash": "be6b9a9cbf877e17f16eb3d0",
+      "tokens": 246
+    },
+    {
+      "id": "behaviour/controls",
+      "heading": "Controls and focus",
+      "terms": "feedback controls focus notification alerts semantic buttons forms dialog dialogs modal keyboard",
+      "hash": "d32958e0a133ba477271a3b0",
+      "tokens": 198
+    },
+    {
+      "id": "behaviour/motion",
+      "heading": "Motion that explains a change",
+      "terms": "motion animate animated animation animations transition transitions easing popover popovers tooltip tooltips spring springs microinteractions emil interruptible",
+      "hash": "3f9ef14bb88d8e8e856a99b4",
+      "tokens": 175
+    },
+    {
+      "id": "chat",
+      "heading": "Message a person or a space",
+      "terms": "chat chats inbox messaging messenger messages whatsapp discord channels channel conversation conversations composer unread drafts dm dms mentions",
+      "hash": "3ffa41b72fd613fb1dc3f2c9",
+      "tokens": 284
+    },
+    {
+      "id": "direction/brief",
+      "heading": "Art direction from a brief",
+      "terms": "brief personality audience art direction mood premium rich modern",
+      "hash": "e04415ef3deb90ac286f6888",
+      "tokens": 70
+    },
+    {
+      "id": "direction/inspiration",
+      "heading": "With references",
+      "terms": "inspiration references reference screenshot screenshots moodboard",
+      "hash": "16e3214efa266313f2c486e2",
+      "tokens": 127
+    },
+    {
+      "id": "direction/composition",
+      "heading": "Without references",
+      "terms": "composition concept expressive storytelling",
+      "hash": "d1bc62d870a6e58bdb91da66",
+      "tokens": 236
+    },
+    {
+      "id": "direction/simplify",
+      "heading": "Try removing something",
+      "terms": "simplify clutter generic template filler decorative decoration",
+      "hash": "0f33cd30239bc96e817bd184",
+      "tokens": 178
+    },
+    {
+      "id": "engineering",
+      "heading": "Implement a UI change",
+      "terms": "implement implementation build engineering frontend architecture component components state ownership reuse tailwind primitives shadcn",
+      "hash": "bcaa6fdc7b62781dfe7b3a55",
+      "tokens": 153
+    },
+    {
+      "id": "engineering/react",
+      "heading": "Component composition in React",
+      "terms": "react nextjs hydration props slots variants hooks",
+      "hash": "43acb18435777345cdfb66ab",
+      "tokens": 129
+    },
+    {
+      "id": "engineering/speed",
+      "heading": "Performance on the critical path",
+      "terms": "performance latency loadingtime lcp cls inp waterfall bundle rerenders rendering vitals",
+      "hash": "573878d53f55ad07b24da675",
+      "tokens": 120
+    },
+    {
+      "id": "feeds",
+      "heading": "Browse a stream",
+      "terms": "feed feeds linkedin instagram insta stream post posts timeline stories carousel reels",
+      "hash": "729230fa67e07b1dd49ca8b3",
+      "tokens": 280
+    },
+    {
+      "id": "media",
+      "heading": "Choose, play and resume",
+      "terms": "media video audio playback play listen youtube yt spotify player podcast queue",
+      "hash": "0c5d3b2d43ddcd7a116bb67a",
+      "tokens": 265
+    },
+    {
+      "id": "plan",
+      "heading": "Diagnose and plan a change",
+      "terms": "analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence",
+      "hash": "a0a82c08a2ad9ab3d9bbc788",
+      "tokens": 223
+    },
+    {
+      "id": "public/showcase",
+      "heading": "Compose a distinctive public site",
+      "terms": "showcase awwwards landing marketing hero highcraft campaign homepage immersive webgl gsap",
+      "hash": "4669b7e785c9ca09c5115205",
+      "tokens": 309
+    },
+    {
+      "id": "public/cinematic",
+      "heading": "Cinematic scrolling and spatial tours",
+      "terms": "cinematic motionsites scrollstory scrollytelling walkthrough walkin storyboard scrubbing scrub storytellingfilm",
+      "hash": "9da9d90c0e9866068dd8e41e",
+      "tokens": 239
+    },
+    {
+      "id": "public/seo",
+      "heading": "Public search and sharing",
+      "terms": "seo metadata canonical indexing indexable searchengine crawlable discoverability discoverable sitemap schema jsonld noindex robots opengraph",
+      "hash": "b0f00ef4d3b2aadfee5b4a78",
+      "tokens": 178
+    },
+    {
+      "id": "review/evidence",
+      "heading": "Inspect the result",
+      "terms": "evidence observations assumptions",
+      "hash": "4681b3ed6f712efb477ba849",
+      "tokens": 28
+    },
+    {
+      "id": "review/hierarchy",
+      "heading": "Pass 1 — hierarchy and legibility",
+      "terms": "hierarchy legibility critique polish audit review alignment",
+      "hash": "7984923602be11333650ce4e",
+      "tokens": 89
+    },
+    {
+      "id": "review/access",
+      "heading": "Pass 2 — use and recovery",
+      "terms": "keyboard navigation accessibility screenreader readers reader responsiveness responsive zoom reflow overflow",
+      "hash": "a0ac60b12cd6022e9e3dbf2c",
+      "tokens": 220
+    },
+    {
+      "id": "review/canvas",
+      "heading": "Embedded pages and text contrast",
+      "terms": "embedded iframe host dark light transparent canvas preview invisible unreadable contrast background",
+      "hash": "cc8a258258bc89d9111c16a7",
+      "tokens": 136
+    },
+    {
+      "id": "review/report",
+      "heading": "Pass 3 — measure and report",
+      "terms": "wcag targets reporting report severity",
+      "hash": "ff80d86639820ed2f4f8eaf6",
+      "tokens": 371
+    },
+    {
+      "id": "surfaces/layout",
+      "heading": "Compose around the work",
+      "terms": "layout layouts surface surfaces",
+      "hash": "a4270bf2605f34c078a3d78d",
+      "tokens": 33
+    },
+    {
+      "id": "surfaces/procurement",
+      "heading": "Dashboard or procurement",
+      "terms": "dashboard dashboards procurement quotes quote vendor vendex b2b marketplace comparison suppliers analytics enterprise",
+      "hash": "ae0abae90b569f8e2c37c077",
+      "tokens": 93
+    },
+    {
+      "id": "surfaces/developer",
+      "heading": "Developer tool",
+      "terms": "developer technical console logs terminal devtools",
+      "hash": "87f4bceb58b5fd4f61ed4efa",
+      "tokens": 51
+    },
+    {
+      "id": "surfaces/store",
+      "heading": "Store or booking",
+      "terms": "store ecommerce booking checkout cart commerce basket shopping",
+      "hash": "7e32ad4c3aa6b605851e1ac1",
+      "tokens": 54
+    },
+    {
+      "id": "surfaces/conference",
+      "heading": "Conference or launch",
+      "terms": "conference kcd events event schedule programme tickets launch meetup",
+      "hash": "a448995d6e0a0ecfe0bd1710",
+      "tokens": 87
+    },
+    {
+      "id": "surfaces/portfolio",
+      "heading": "Portfolio or editorial",
+      "terms": "portfolio editorial publication blog magazine articles",
+      "hash": "714d9b982b1bd963df27c29b",
+      "tokens": 45
+    },
+    {
+      "id": "surfaces/gallery",
+      "heading": "Camera, gallery or maker",
+      "terms": "camera gallery maker photo photos capture huehunter hue hunter photography images",
+      "hash": "1706989bacb9644502e78093",
+      "tokens": 91
+    },
+    {
+      "id": "surfaces/form",
+      "heading": "Form or settings",
+      "terms": "forms form settings login signup onboarding preferences",
+      "hash": "d639360ec2dbb437b4045a9e",
+      "tokens": 53
+    },
+    {
+      "id": "surfaces/density",
+      "heading": "Determine density from content",
+      "terms": "spacing grid density data table tables compact dense whitespace",
+      "hash": "62b42c66de95bfbdb5a6bc6e",
+      "tokens": 245
+    },
+    {
+      "id": "surfaces/example",
+      "heading": "Example change",
+      "terms": "shipments shipment",
+      "hash": "23f2aacbd5303bf91a95870a",
+      "tokens": 87
+    },
+    {
+      "id": "threads",
+      "heading": "Follow a discussion",
+      "terms": "discussion discussions threads thread comments nesting reddit replies moderation forum",
+      "hash": "35d424b9f7e04e0ad2890f8e",
+      "tokens": 254
+    },
+    {
+      "id": "tokens/generate",
+      "heading": "Generate JSON or CSS",
+      "terms": "tokens token generate theme css json generator scale variables",
+      "hash": "ec0af00a61896cae5bedd3d4",
+      "tokens": 259
+    },
+    {
+      "id": "tokens/palette",
+      "heading": "Choose a direction and palette",
+      "terms": "palette ramp oklch shades directions seed",
+      "hash": "e95f79a0956112258c6073ef",
+      "tokens": 267
+    },
+    {
+      "id": "tokens/validate",
+      "heading": "Validate tokens and contrast",
+      "terms": "validate validation check contrast pairs",
+      "hash": "a325ace7ed918037a8ad4548",
+      "tokens": 232
+    },
+    {
+      "id": "visual-system/identity",
+      "heading": "Apply the product's brand",
+      "terms": "brand identity branding consistency guidelines logo logos wordmark rebrand branded",
+      "hash": "e0909ac1a6c4036b1b81bb9a",
+      "tokens": 177
+    },
+    {
+      "id": "visual-system/type",
+      "heading": "Choose type by what it must do",
+      "terms": "typography type font fonts typeface fontpair pairing pairings serif minimal minimalist luxury brutalist y2k retro playful",
+      "hash": "397ad2ea16071cd7adedc690",
+      "tokens": 525
+    },
+    {
+      "id": "visual-system/colours",
+      "heading": "Choose colours by responsibility",
+      "terms": "colors color colours colour harmony accent status",
+      "hash": "5f085ef5eecb42e8c20d0738",
+      "tokens": 197
+    },
+    {
+      "id": "visual-system/icons",
+      "heading": "Coordinate icons, imagery and motion",
+      "terms": "icon icons imagery iconography licence license lucide phosphor assets",
+      "hash": "cba4f883f4836889d834f030",
+      "tokens": 260
+    },
+    {
+      "id": "workspace",
+      "heading": "Work across screens",
+      "terms": "workspace workspaces routes projects project sidebar navigation screens app saas linear github filters search results selection shortcut shortcuts",
+      "hash": "8a6e684863f2e231a43399ff",
+      "tokens": 220
+    }
+  ]
+}

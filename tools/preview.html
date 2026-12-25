@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Cadence UI Â· Skill preview</title>
+<style>
+:root{font:100%/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20201e;background:#f6f6f3;--quiet:#575a55;--rule:#d4d5d0;--black:#191a18;--white:#fff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,pre{margin:0}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input[type=text]{padding:.6rem .9rem;border:1px solid #adb0aa;border-radius:8px;background:white;min-height:42px;font-size:.9rem;font-weight:550}
+button:hover{background:#edeeeb}
+button[aria-pressed=true],.solid{background:var(--black);color:#fff;border-color:var(--black)}
+.solid:hover{background:#383b37}
+:focus-visible{outline:3px solid #2148db;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1440px;margin:auto;padding-inline:clamp(1rem,4vw,4rem)}
+.row,.identity,nav,.tabs,.actions,.pair,.swatches,.path{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.row,.pair{justify-content:space-between}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+header .row{min-height:4.8rem;gap:1rem}
+h1{font-size:1.4rem;letter-spacing:-.065em;font-weight:690}
+.identity svg{width:2.2rem}
+.version,.eyebrow,.hex,.ratio,code{font:normal .8rem/1.45 var(--mono)}
+.version{font-size:.72rem;color:#545552;letter-spacing:.03em;border:1px solid #dcded6;padding:.18rem .4rem;border-radius:5px}
+nav{align-self:stretch;gap:clamp(1rem,3vw,2.7rem)}
+nav button,nav button[aria-pressed=true]{display:flex;align-items:center;gap:.45rem;padding:0;align-self:stretch;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--quiet);border-radius:0;font-size:.94rem}
+nav button:hover{background:none;color:var(--black)}
+nav button[aria-pressed=true]{border-color:var(--black);color:var(--black);font-weight:650}
+nav svg{width:1.1rem;height:1.1rem}
+main{padding-block:1.5rem 2rem}
+.tabs{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;background:#eaeaE6;gap:3px}
+.tabs button{min-height:36px;border:1px solid transparent;padding:.42rem .9rem;font-size:.875rem;color:#4f504d;border-radius:7px;background:transparent}
+.tabs button:hover{color:#181917;background:#f3f3f0}
+.tabs button[aria-pressed=true]{border-color:#d7d8d2;background:#fff;color:#181917;box-shadow:0 1px 4px #18191712}
+#examples .row{margin-bottom:1rem}
+#why,.subtle,.eyebrow,.path{color:var(--quiet)}
+#why,.subtle{font-size:.93rem;max-width:74ch}
+#why{max-width:none;margin:0 0 1.1rem}
+.preview{padding:0;border-radius:12px;overflow:hidden;border:1px solid #cbccc5;background:#e7e8e4;box-shadow:0 3px 8px #17191605}
+iframe{display:block;width:100%;border:none;background:white;margin:auto;min-height:550px}
+.preview.mobile{padding-block:1rem}
+.mobile iframe{max-width:390px;border-radius:14px}
+h2{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.055em;line-height:1.15;margin:0 0 .6rem}
+h3{font-size:1.15rem;letter-spacing:-.025em;margin:0 0 .45rem}
+.panel{border:1px solid var(--rule);border-radius:13px;padding:clamp(1rem,2.2vw,2rem);background:white;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(17rem,30%) minmax(0,1fr);gap:1.2rem;margin-top:1.6rem;align-items:start}
+label,.eyebrow{display:block;margin:0 0 .4rem;font-size:.88rem;font-weight:600}
+.eyebrow{text-transform:uppercase;letter-spacing:.075em;font-size:.74rem}
+select{width:100%;max-width:100%}
+.field{margin:0 0 1.25rem}
+#seed{width:3rem;height:2.7rem;background:white;padding:0 .2rem;border:1px solid #adb0aa;border-radius:7px;cursor:pointer}
+#hex{width:8rem;flex:1;min-width:0;font-family:var(--mono)}
+#size{width:100%;accent-color:var(--black)}
+#problem{color:#a22227;font-weight:600}
+hr{border:0;border-top:1px solid var(--rule);margin:1.35rem 0}
+#specimen{padding:clamp(1rem,3vw,2.8rem);border-radius:10px;overflow-wrap:anywhere;color:var(--text);background:var(--canvas);font-family:var(--font-body);font-size:var(--size-body)}
+#sampleHeading{font:normal var(--size-display)/1.07 var(--font-display);letter-spacing:-.045em;margin:1.3rem 0 .65rem}
+#specimen .accent{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);font-weight:600;font-size:.84em;padding:.28rem .6rem}
+#sampleBody{color:var(--muted);max-width:44ch}
+#try{background:var(--action);color:var(--on-action);border:none;border-radius:var(--radius);margin-top:1.5rem;font-size:1em;padding:.75em 1.1em;transition:background var(--duration-feedback)}
+#try:hover{background:var(--action-hover);text-decoration:underline}
+#try:focus-visible{outline-color:var(--focus);outline-offset:3px}
+#choice{margin:.85rem 0;color:var(--quiet);font-size:.95rem}
+.swatches{gap:0;align-items:stretch;flex-wrap:nowrap;margin-top:1rem;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.swatches span{flex:1;display:grid;place-items:center;min-width:0;height:3.25rem;font:normal .76rem var(--mono)}
+#family{margin-top:.7rem}
+summary{cursor:pointer;font-weight:600}
+.pair{font-size:.875rem;padding:.45rem 0;border-bottom:1px solid #eee}
+.ratio{font-weight:600}
+.path{font:normal .8rem/1.4 var(--mono);margin-bottom:.7rem;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mono);max-height:66vh;overflow:auto;border-top:1px solid var(--rule);padding:1rem .25rem;tab-size:2}
+#source .row{margin:1.2rem 0}
+#file{max-width:min(32rem,100%)}
+#filebar{flex:1;min-width:min(100%,20rem)}
+#source .panel{padding-top:1rem}
+#source .subtle{max-width:82ch}
+#guide{margin-top:1rem}
+#guide p{margin:.55rem 0}
+#guide code{overflow-wrap:anywhere}
+#query,#limit{display:block;width:100%;min-width:0}
+#limit{margin:.5rem 0;accent-color:var(--black)}
+#suggestions{gap:.4rem;margin:.75rem 0 1.4rem}
+#suggestions button{padding:.3rem .6rem;font-size:.82rem;min-height:34px}
+#usage{font-size:1rem;font-weight:650}
+#results article{margin-top:1.25rem;overflow-wrap:anywhere}
+#results p,#results pre,#results ul,#results ol{margin:.75rem 0}
+#results pre{font-size:.85rem;background:#f7f7f4;border:0;padding:1rem;border-radius:.5rem}
+#results li{margin:.45rem 0}
+#results table{width:100%;border-collapse:collapse;font-size:.9rem;text-align:left;line-height:1.45}
+#results th,#results td{vertical-align:top;padding:.7rem .5rem;border-bottom:1px solid var(--rule)}
+#results th{background:#f4f5ef}
+#results td:first-child{font-weight:600}
+#results code{font:normal .88em var(--mono);background:#f4f5ef;padding:1px 3px}
+#results article+article{margin-top:2rem}
+#results .path{margin:0}
+#results h3{margin:.6rem 0;border-bottom:1px solid var(--rule);padding-bottom:.7rem}
+@media(max-width:35rem){
+ #results table,#results tbody,#results tr,#results td{display:block}
+ #results thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ #results td{padding:.2rem 0;border:none}
+ #results td+td:before{content:attr(data-label) ' Â· ';font-weight:600}
+ #results tr{padding:.65rem 0;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:48rem){
+ .grid{grid-template-columns:100%}
+ header .row{padding-top:1rem;gap:.65rem}
+ nav{width:100%;justify-content:space-between;gap:.3rem}
+ nav button,nav button[aria-pressed=true]{min-height:3rem;font-size:.88rem}
+ #examples .row{gap:.65rem}
+ .tabs button{font-size:.83rem;padding:.4rem .7rem}
+ .preview.mobile{padding:0}
+ #viewmode{display:none}
+ .swatches span{font-size:.65rem}
+}
+@media(max-width:28rem){nav svg{display:none}}
+@media(max-width:25rem){nav button,nav button[aria-pressed=true]{font-size:.8rem}.version{font-size:.64rem}.swatches span:nth-child(even){font-size:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap row">
+  <div class="identity">
+    <svg viewBox="0 0 40 40" fill="none" stroke-width="5.8" aria-hidden="true"><path d="M30 8A16 16 0 1 0 30 32" stroke="#f04b27"/><path d="M35 14A10 10 0 1 0 35 26" stroke="#191a18"/></svg>
+    <h1>Cadence UI</h1><span class="version">v0.4.0</span>
+  </div>
+  <nav aria-label="Review skill">
+    <button data-view="examples" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18M8 8V17"/></svg>Examples</button>
+    <button data-view="theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="11" r="5"/><circle cx="13" cy="11" r="5"/><circle cx="10" cy="6" r="5"/></svg>Theme lab</button>
+    <button data-view="context" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13L18 18"/></svg>Context</button>
+    <button data-view="source" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 5L1 10L6 15M14 5L19 10L14 15M12 2L8 18"/></svg>Skill files</button>
+  </nav>
+</div>
+</header>
+<main class="wrap">
+<section id="examples" aria-label="Live examples">
+  <div class="row">
+    <div class="tabs" role="group" aria-label="Example">
+      <button data-demo="inbox" aria-pressed="true">Group inbox</button>
+      <button data-demo="fieldwork" aria-pressed="false">Print festival</button>
+      <button data-demo="ledger" aria-pressed="false">Quote comparison</button>
+    </div>
+    <div id="viewmode" class="tabs" role="group" aria-label="Preview width">
+      <button data-mode="wide" aria-pressed="true">Full width</button>
+      <button data-mode="mobile" aria-pressed="false">Mobile</button>
+    </div>
+  </div>
+  <p id="why"></p>
+  <div class="preview" id="stage">
+    <iframe title="Group inbox demo" id="inbox" style="height:clamp(590px,72vh,820px)"></iframe>
+    <iframe title="Print festival demo" id="fieldwork" hidden></iframe>
+    <iframe title="Quote comparison demo" id="ledger" hidden></iframe>
+  </div>
+</section>
+<section id="theme" hidden>
+  <h2>Theme lab</h2>
+  <p class="subtle">Pick a direction, try a brand colour and inspect the resulting palette. Export the same tokens the skill generates.</p>
+  <div class="grid">
+    <div class="panel">
+      <div class="field"><label for="profile">Visual direction</label><select id="profile"></select></div>
+      <div class="field"><label for="hex">Brand colour</label>
+        <div class="actions"><input id="seed" type="color" aria-label="Pick brand colour"><input type="text" id="hex" autocomplete="off" maxlength="7" spellcheck="false" aria-describedby="problem"></div>
+        <p id="problem" role="alert"></p>
+      </div>
+      <div class="field"><label for="size">Body size Â· <output id="amount">16</output> px</label><input type="range" id="size" min="14" max="20" value="16"></div>
+      <button id="reset">Reset direction</button>
+      <hr>
+      <h3>Export tokens</h3>
+      <div class="actions"><button class="solid" id="exportCSS">Save CSS</button><button id="exportJSON">Save JSON</button></div>
+    </div>
+    <div class="panel">
+      <div id="specimen"><span class="accent">Workshop</span><p id="sampleHeading">Printing with two inks</p><p id="sampleBody">Bring a sketch and leave with a small edition of your own. Paper and tools are provided.</p><button id="try" aria-pressed="false">Save workshop</button></div>
+      <p id="choice"></p>
+      <div class="swatches" id="palette" aria-label="Brand shades"></div>
+      <p id="family"></p><p class="subtle">The preview uses local fallbacks when a font is unavailable. Font files and icons are separate.</p>
+      <hr>
+      <details><summary id="checked"></summary><div id="pairs"></div></details>
+    </div>
+  </div>
+</section>
+<section id="context" hidden>
+  <h2>What should Cadence read?</h2>
+  <p class="subtle">Try a design task. Cadence picks up to three relevant sections and shows what each costs. Each search starts a fresh task.</p>
+  <div class="grid">
+    <div class="panel">
+      <label for="query">Search the guides</label>
+      <input id="query" type="text" value="dashboard typography" autocomplete="off">
+      <div class="actions" id="suggestions" role="group" aria-label="Suggested searches"></div>
+      <label class="row" for="limit">Reference budget <output id="allowance" for="limit"></output></label>
+      <input id="limit" type="range" min="0">
+      <hr>
+      <p class="subtle">The core instructions use <span class="coreCount"></span> tokens separately. Counts use o200k_base.</p>
+    </div>
+    <div class="panel">
+      <p id="usage" role="status"></p>
+      <div id="results"></div>
+    </div>
+  </div>
+</section>
+<section id="source" hidden>
+  <h2>Inside the skill</h2>
+  <p class="subtle">The entry file takes <span class="coreCount"></span> tokens with o200k_base. See Context for the cost of each selected section. The demos, tests and evaluation briefs stay outside the installed skill.</p>
+  <details id="guide"><summary>Try it in a project</summary>
+    <p>Copy the complete <code>skills/cadence-ui</code> folder from the repository into your project's <code>.agents/skills/</code> directory. See README.md for the commands.</p>
+    <p><code>Use $cadence-ui to redesign this comparison for a buyer on a phone. Keep the brand and existing behaviour. Test the smallest screen.</code></p>
+  </details>
+  <div class="row">
+    <div id="filebar"><label for="file">Source file</label><select id="file"></select></div>
+    <div class="actions"><button id="copy">Copy text</button><button id="download" class="solid">Save file</button></div>
+  </div>
+  <div class="panel"><p id="path" class="path"></p><pre id="code" tabindex="0"></pre></div>
+  <p id="feedback" role="status"></p>
+</section>
+</main>
+<style id="generated"></style>
+<script type="module">
+const {generate,css,audit,ink}=(()=>{
+/* ENGINE */
+return {generate,css,audit,ink}
+})()
+const files=/* SOURCES */{}
+const $=id=>document.getElementById(id)
+const all=s=>Array.from(document.querySelectorAll(s))
+const root='skills/cadence-ui/'
+const profiles=JSON.parse(files[root+'assets/directions.json'])
+function choose(attr,fn){
+  const buttons=all('[data-'+attr+']')
+  for(const b of buttons)b.onclick=()=>{
+    buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
+    fn(b.dataset[attr])
+  }
+}
+choose('view',id=>{all('main>section').forEach(s=>s.hidden=s.id!==id);fit()})
+const demos=['inbox','fieldwork','ledger']
+const captions={inbox:'Start a reply, switch groups and come back. Your draft stays with the right conversation. This demo uses local sample data.',
+  fieldwork:'A two-ink masthead sets the tone. Filter the programme by day and save a session to build your own schedule.',
+  ledger:'Aligned totals make the choices easy to compare. Change 12 packs to 18, then try saving the cheapest supplier.'}
+let current='inbox'
+function fit(){
+  if(current==='inbox')return
+  const frame=$(current)
+  if(frame.offsetWidth&&frame.contentDocument?.body){
+    const doc=frame.contentDocument
+    frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+2)+'px'
+  }
+}
+for(const id of demos){
+  const frame=$(id)
+  frame.onload=()=>{new ResizeObserver(fit).observe(frame.contentDocument.body);fit()}
+  frame.srcdoc=files['examples/'+id+'.html']
+}
+$('why').textContent=captions[current]
+choose('demo',id=>{current=id;demos.forEach(d=>$(d).hidden=d!==id);$('why').textContent=captions[id];fit()})
+choose('mode',mode=>{$('stage').classList.toggle('mobile',mode==='mobile');fit()})
+window.addEventListener('resize',fit)
+
+function save(text,name){
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+  const link=document.createElement('a');link.href=url;link.download=name
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+for(const d of profiles)$('profile').add(new Option(d.style+' Â· '+d.id,d.id))
+const active=()=>profiles.find(d=>d.id===$('profile').value)
+let t
+function refresh(){
+  const seed=$('hex').value,d=active()
+  $('amount').textContent=$('size').value
+  const invalid=!/^#[0-9a-f]{6}$/i.test(seed)
+  $('hex').setAttribute('aria-invalid',invalid)
+  $('problem').textContent=invalid?'Enter six hex digits after #. Showing the previous theme.':''
+  $('exportCSS').disabled=$('exportJSON').disabled=invalid
+  if(invalid)return
+  $('seed').value=seed
+  t=generate(d,seed,Number($('size').value))
+  $('generated').textContent=css(t).replaceAll(':root','#specimen')
+  $('family').textContent=d.display+' / '+d.body+' Â· '+d.icons+' icons'
+  $('choice').textContent=d.move+(t.colours.brand!==t.colours.action?' The button uses '+t.colours.action+' to keep its edge visible.':'')
+  $('palette').replaceChildren()
+  for(const [k,c] of Object.entries(t.shade)){
+    const sw=document.createElement('span')
+    sw.style.background=c;sw.style.color=ink(c);sw.textContent=k;sw.title=k+' Â· '+c
+    sw.setAttribute('aria-label',sw.title);$('palette').append(sw)
+  }
+  const results=audit(t)
+  $('checked').textContent=results.length+' contrast pairs passed'
+  $('pairs').replaceChildren()
+  for(const {fg,bg,min,ratio} of results){
+    const el=document.createElement('div');el.className='pair'
+    const label=document.createElement('span');label.textContent=fg+' / '+bg
+    const value=document.createElement('span');value.className='ratio';value.textContent=ratio.toFixed(2)+'âˆ¶1   min '+min
+    el.append(label,value);$('pairs').append(el)
+  }
+}
+function reset(){ $('size').value=16; $('hex').value=active().brand;refresh() }
+$('reset').onclick=$('profile').onchange=reset
+$('seed').oninput=()=>{$('hex').value=$('seed').value;refresh()}
+$('hex').oninput=$('size').oninput=refresh
+$('try').onclick=()=>{
+  const saved=$('try').getAttribute('aria-pressed')!=='true'
+  $('try').textContent=saved?'Workshop saved âœ“':'Save workshop'
+  $('try').setAttribute('aria-pressed',saved)
+}
+$('exportCSS').onclick=()=>save(css(t),t.direction+'.css')
+$('exportJSON').onclick=()=>save(JSON.stringify(t,null,2)+'\n',t.direction+'.json')
+reset()
+const catalog=JSON.parse(files[root+'assets/context.json'])
+const loadGuide=name=>files[root+'references/'+name+'.md']
+/* RETRIEVAL */
+for(const el of all('.coreCount'))el.textContent=catalog.core.tokens
+const query=$('query'),limit=$('limit'),results=$('results')
+limit.value=limit.max=catalog.context_budget.references
+// Render the limited Markdown used by these bundled guides without injecting HTML.
+function showPassage(article,body) {
+  function append(parent,tag,value) {
+    const el=document.createElement(tag)
+    parent.append(el)
+    if(value)for(const part of value.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').split(/(\*\*.+?\*\*|`[^`]+`)/g)){
+      if(part.startsWith('**'))append(el,'strong',part.slice(2,-2))
+      else if(part.startsWith('`'))append(el,'code',part.slice(1,-1))
+      else el.append(part)
+    }
+    return el
+  }
+  for(const block of body.trim().split(/\n\n+/)){
+    const lines=block.split('\n')
+    if(block.startsWith('|') && /^\|\s*---/.test(lines[1])){
+      const table=append(article,'table'),head=append(append(table,'thead'),'tr'),rows=append(table,'tbody')
+      const cells=line=>line.slice(1,-1).split('|').map(x=>x.trim())
+      const labels=cells(lines[0])
+      for(const label of labels)append(head,'th',label).scope='col'
+      for(const line of lines.slice(2)){
+        const row=append(rows,'tr')
+        cells(line).forEach((v,i)=>append(row,'td',v).dataset.label=labels[i])
+      }
+    }else if(block.startsWith('```'))append(article,'pre').textContent=lines.slice(1,-1).join('\n')
+    else if(/^(-|\d+\.) /.test(block)){
+      const list=append(article,block[0]==='-'?'ul':'ol')
+      for(const line of lines)append(list,'li',line.replace(/^(-|\d+\.) /,''))
+    }else append(article,'p',block.replace(/^> /,''))
+  }
+}
+function retrieve(){
+  const term=query.value.trim(),budget=Number(limit.value)
+  const ranked=rank(term,catalog.sections,loadGuide),chosen=select(ranked,budget)
+  const used=chosen.reduce((sum,c)=>sum+c.tokens,0)
+  $('allowance').textContent=budget+' tokens'
+  for(const b of all('[data-query]'))b.setAttribute('aria-pressed',b.dataset.query===term)
+  $('usage').textContent=chosen.length+' of 3 sections Â· '+used+' of '+budget+' reference tokens'
+  results.replaceChildren()
+  if(!chosen.length){
+    results.textContent=!term?'Enter a topic or choose a suggestion.':!ranked.length?
+      'No matching sections. Try another topic.':'Increase the budget to at least '+Math.min(...ranked.map(c=>c.tokens))+' tokens for a match.'
+  }
+  for(const c of chosen){
+    const section=document.createElement('article')
+    const meta=document.createElement('div');meta.className='row'
+    const path=document.createElement('span');path.className='path';path.textContent=c.id
+    const charge=document.createElement('span');charge.className='ratio';charge.textContent=c.tokens+' tokens'
+    meta.append(path,charge)
+    const title=document.createElement('h3');title.textContent=catalog.sections.find(e=>e.id===c.id).heading
+    section.append(meta,title)
+    showPassage(section,c.body.slice(c.body.indexOf('\n')+1))
+    results.append(section)
+  }
+}
+for(const term of ['dashboard typography','plan a checkout','React components','brand guidelines','landing page motion SEO','cinematic walk-in','chat drafts','embedded contrast']){
+  const button=document.createElement('button')
+  button.textContent=button.dataset.query=term
+  button.onclick=()=>{query.value=term;retrieve()}
+  $('suggestions').append(button)
+}
+query.oninput=limit.oninput=retrieve
+retrieve()
+for(const path of Object.keys(files))$('file').add(new Option(path.replace(root,''),path))
+function showFile(){
+  const path=$('file').value
+  $('path').textContent=path
+  $('code').textContent=files[path]
+  $('code').scrollTop=0
+  $('feedback').textContent=''
+}
+$('file').onchange=showFile
+$('download').onclick=()=>save(files[$('file').value],$('file').value.split('/').pop())
+$('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText(files[$('file').value]);$('feedback').textContent='Copied.'}
+  catch {const r=document.createRange();r.selectNodeContents($('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('feedback').textContent='Text selected. Use your copy shortcut.'}
+}
+showFile()
+</script>
+</body>
+</html>

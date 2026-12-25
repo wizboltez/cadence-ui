@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cadence UI"
+  short_description: "Design and test distinctive, usable web interfaces"
+  default_prompt: "Use $cadence-ui to design this screen around its main task, then build it and verify the result on mobile and desktop."
