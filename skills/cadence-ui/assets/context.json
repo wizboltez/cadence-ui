@@ -41,9 +41,9 @@
     {
       "id": "chat",
       "heading": "Message a person or a space",
-      "terms": "chat inbox messaging messenger messages whatsapp discord channels conversation conversations composer unread drafts",
-      "hash": "8d3762ff5c2c8b9c4a398170",
-      "tokens": 196
+      "terms": "chat chats inbox messaging messenger messages whatsapp discord channels channel conversation conversations composer unread drafts dm dms mentions",
+      "hash": "3ffa41b72fd613fb1dc3f2c9",
+      "tokens": 284
     },
     {
       "id": "direction/brief",
@@ -97,16 +97,16 @@
     {
       "id": "feeds",
       "heading": "Browse a stream",
-      "terms": "feed feeds linkedin instagram stream post posts timeline stories",
-      "hash": "18d6263fd00dbe02d66ebea8",
-      "tokens": 191
+      "terms": "feed feeds linkedin instagram insta stream post posts timeline stories carousel reels",
+      "hash": "729230fa67e07b1dd49ca8b3",
+      "tokens": 280
     },
     {
       "id": "media",
       "heading": "Choose, play and resume",
-      "terms": "media video audio playback play listen youtube spotify player podcast",
-      "hash": "b2b17a763be768b32c02a762",
-      "tokens": 187
+      "terms": "media video audio playback play listen youtube yt spotify player podcast queue",
+      "hash": "0c5d3b2d43ddcd7a116bb67a",
+      "tokens": 265
     },
     {
       "id": "plan",
@@ -245,8 +245,8 @@
       "id": "threads",
       "heading": "Follow a discussion",
       "terms": "discussion discussions threads thread comments nesting reddit replies moderation forum",
-      "hash": "09ff9b6ce80d1f269e016a83",
-      "tokens": 190
+      "hash": "35d424b9f7e04e0ad2890f8e",
+      "tokens": 254
     },
     {
       "id": "tokens/generate",

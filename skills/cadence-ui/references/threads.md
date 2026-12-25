@@ -1,6 +1,8 @@
 # Follow a discussion
 
-**Reddit cue · understand the branch.** In the list give the topic, community, author and activity a reliable order. Let the title lead when choosing what to read. Separate community membership, personal votes and the public score.
+**Reddit pattern.** Follow a community feed into a post, open a focused reply chain, compose against one parent and return to the original feed. Make the route to a specific reply shareable. Preserve sort, branch expansion, focus and scroll through navigation. On a failed vote, roll back only that vote and keep the editor open.
+
+**Feed anatomy.** In the list give the topic, community, author and activity a reliable order. Let the title lead when choosing what to read. Separate community membership, personal votes and the public score.
 
 In detail keep the original question reachable. Use a thin guide and a modest indent to connect replies. When nesting squeezes the text, continue in a focused branch with a parent link. A collapse control names the branch, exposes its state and shows the hidden reply count. Keep focus on it after collapse.
 

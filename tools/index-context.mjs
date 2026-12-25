@@ -12,7 +12,7 @@ const hints = {
     ['controls','feedback controls focus notification alerts semantic buttons forms dialog dialogs modal keyboard'],
     ['motion','motion animate animated animation animations transition transitions easing popover popovers tooltip tooltips spring springs microinteractions emil interruptible']
   ],
-  'chat': [['','chat inbox messaging messenger messages whatsapp discord channels conversation conversations composer unread drafts']],
+  'chat': [['','chat chats inbox messaging messenger messages whatsapp discord channels channel conversation conversations composer unread drafts dm dms mentions']],
   'direction': [
     ['brief','brief personality audience art direction mood premium rich modern'],
     ['inspiration','inspiration references reference screenshot screenshots moodboard'],
@@ -24,8 +24,8 @@ const hints = {
     ['react','react nextjs hydration props slots variants hooks'],
     ['speed','performance latency loadingtime lcp cls inp waterfall bundle rerenders rendering vitals']
   ],
-  'feeds': [['','feed feeds linkedin instagram stream post posts timeline stories']],
-  'media': [['','media video audio playback play listen youtube spotify player podcast']],
+  'feeds': [['','feed feeds linkedin instagram insta stream post posts timeline stories carousel reels']],
+  'media': [['','media video audio playback play listen youtube yt spotify player podcast queue']],
   'plan': [['','analysis analyze analyse plan planning diagnosis diagnose findings prioritize prioritise roadmap handoff recommendations triage effort risk confidence']],
   'public': [
     ['showcase','showcase awwwards landing marketing hero highcraft campaign homepage immersive webgl gsap'],

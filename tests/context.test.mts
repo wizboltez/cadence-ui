@@ -67,6 +67,20 @@ test('decisions route to their own guides without using spare slots for unrelate
   assert.deepEqual(ids('Plan a checkout'),['plan','surfaces/store'])
   assert.deepEqual(ids('brand guidelines'),['visual-system/identity'])
 })
+test('social platform requests retrieve a complete flow and return path',()=>{
+  for(const [query,id,name] of [
+    ['Insta carousel','feeds','Instagram'],['LinkedIn','feeds','LinkedIn'],
+    ['WhatsApp messages','chat','WhatsApp'],['Discord channels','chat','Discord'],
+    ['Reddit thread','threads','Reddit'],['YT playback','media','YouTube'],
+    ['Spotify queue','media','Spotify']
+  ]) {
+    const [result,...extra]=pick(query)
+    assert.equal(result.id,id)
+    assert.ok(result.body.includes(name))
+    assert.deepEqual(extra,[])
+  }
+  assert.deepEqual(pick('Discord Reddit Insta').map(c=>c.id).sort(),['chat','feeds','threads'])
+})
 test('same relevance prefers cheaper guidance, repeated and nearly identical content is skipped',()=>{
   const template=catalog.sections[0]
   const entries=['long','short','variant'].map((id,i)=>({...template,id,heading:id,terms:i===2?'other':'target'}))
