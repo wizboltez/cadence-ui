@@ -1,6 +1,10 @@
-# Build a visual system from real content
+# Apply the product's brand
 
-Check a public page and a working screen when both exist. Keep the same identity, icon grammar and action colours. Adjust density and type scale to the task. Resolve conflicts in favour of supplied brand rules and accessible pairings.
+Inspect the supplied guide, official assets and working screens first. Record what is fixed (marks, clear space, exact colours, type and tone), what can adapt (scale, crop, density) and what needs confirmation. Keep proposals distinct from approved choices. Use the project's identity even when the reference belongs to another company.
+
+Map approved values to canvas, text, action, accent and status roles. Pair each font with a fallback that fits the same labels. Test the actual logo on both backgrounds at its smallest placement. When a fixed colour fails as text, keep it as a detail and choose an approved readable pairing.
+
+Compare a public entry point, a dense return screen and an error message. Repeat an identifying shape, type treatment or colour role across them. Adjust how much room it takes. Keep the same tone in buttons, errors and recovery instructions.
 
 ## Choose type by what it must do
 

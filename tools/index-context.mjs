@@ -47,7 +47,7 @@ const hints = {
     ['validate','validate validation check contrast pairs']
   ],
   'visual-system': [
-    ['identity','brand identity branding consistency guidelines'],
+    ['identity','brand identity branding consistency guidelines logo logos wordmark rebrand branded'],
     ['type','typography type font fonts typeface fontpair pairing pairings serif minimal minimalist luxury brutalist y2k retro playful'],
     ['colours','colors color colours colour harmony accent status'],
     ['icons','icon icons imagery iconography licence license lucide phosphor assets']
