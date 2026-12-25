@@ -50,6 +50,8 @@ Open the target project in Codex and try a prompt. See [Codex skill locations](h
 
 The agent reads only the guides relevant to the request. It can use an existing design system, adapt a starting direction or propose a new one. The scripts calculate values. Judging a rendered interface still requires looking at it and trying it.
 
+The section selector, token tools and review page run offline. Landing page research needs web access. The [public site guide](skills/cadence-ui/references/public.md) asks the agent to research sites by product category and visitor goal, then inspect two contrasting live sites. Keep confidential details out of searches. If browsing is unavailable or disallowed, work from supplied evidence and say which comparisons were unavailable.
+
 ## Context budget
 
 Try the offline **Context** tab. Enter `dashboard typography` or `embedded contrast` and adjust the reference limit. The preview uses the same section ranking as the command line. Each preview query starts fresh.
@@ -72,11 +74,15 @@ node scripts/cadence.mts context "embedded contrast" --limit 180 --state $state
 
 The index maps topic words to Markdown headings. Search opens only matching guides in the local script. Rank sections by weighted matching terms per token, giving uncommon terms more weight. Skip repeated concepts, near duplicates and sections that exceed the allowance. An empty response means nothing new matched within budget. State records section identifiers, content fingerprints and usage. Keep a separate state for each task. It stores no prompts or source excerpts. An edited section is eligible again and consumes remaining budget. A renamed heading needs reindexing.
 
-Version 0.3 uses 478 core tokens. In a dashboard typography task, two complete v0.2 guides plus the core cost 2,145 tokens. The two selected sections plus the new core cost 1,096. This comparison assumes both old guides were opened in full. A chat-only task can cost about the same as before. Counts use o200k_base with LF line endings. They exclude prompts, tool wrappers, implementation files and generated output. Tooling cannot control host inference caching or total model usage. Search runs offline without an embedding model.
+Version 0.4.0 uses 489 core tokens. With a fresh task state, `dashboard typography` selects “Dashboard or procurement” and “Choose type by what it must do”. These two sections use 618 tokens, bringing the total to **1,107 tokens**. Counts use o200k_base with LF line endings and exclude the optional index, prompts, tool wrappers, implementation files and generated output. The selector runs offline without an embedding model. Actual model usage also depends on the host and its caching.
 
 ## Review the rendered page
 
 Import `checkCanvas` from [canvas.mts](skills/cadence-ui/scripts/canvas.mts) in a Node test and call `assert.equal(await checkCanvas(page), '')` after the visible content settles. Repeat for relevant frames. The check combines computed sRGB layers, considers font size and weight, and tests transparent backgrounds on white and dark hosts. Review imagery and effects manually. Check overlapping layers, SVG, pseudo-elements, form fields and focus rings visually. See [browser tests](tests/browser.mjs) for an example of dark text disappearing in an embedded viewer.
+
+For a page intended to appear in search, import `checkPublicPage` from [public.mts](skills/cadence-ui/scripts/public.mts) and run `assert.equal(await checkPublicPage(page), '')` after rendering. It checks the title, description, visible level-one heading, missing image alt attributes and robots meta directives that block indexing. If present, it checks canonical links for duplicates and invalid URLs and parses JSON-LD for syntax errors. [Offline tests](tests/public.mjs) verify these checks without changing the page or making requests.
+
+Apply this check only to routes intended for indexing. Inspect the quality of image descriptions, canonical destinations, structured data semantics and share previews separately. A local render cannot verify HTTP status, response headers, robots.txt, crawler access, indexing or rankings.
 
 ## Run the tools directly
 
@@ -101,6 +107,6 @@ The brand seed stays at step 500. On a light canvas a yellow button can lose its
 
 ## Limits and technical standards
 
-The token tool accepts opaque six-digit sRGB hex. Contrast checks cannot assess image backdrops, opacity, every focus surface, screen readers or the quality of a layout. Font and icon names are suggestions. No third-party font or icon library is bundled.
+The token tool accepts opaque six-digit sRGB hex. Its declared colour pairs cover solid backgrounds. Inspect imagery, focus surfaces and layout in the browser and test screen readers separately. Font and icon names are suggestions. No third-party font or icon library is bundled.
 
 Technical references include [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Oklab](https://bottosson.github.io/posts/oklab/) and [CSS Color 4](https://www.w3.org/TR/css-color-4/).
