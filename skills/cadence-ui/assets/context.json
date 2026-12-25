@@ -13,7 +13,7 @@
     {
       "id": "behaviour/flow",
       "heading": "Design the complete interaction",
-      "terms": "behaviour behavior architecture components interactions permission permissions state ownership",
+      "terms": "behaviour behavior interactions permission permissions",
       "hash": "ac5c4d603cb6a76ff02f108e",
       "tokens": 49
     },
@@ -25,11 +25,18 @@
       "tokens": 246
     },
     {
+      "id": "behaviour/controls",
+      "heading": "Controls and focus",
+      "terms": "feedback controls focus notification alerts semantic buttons forms dialog dialogs modal keyboard",
+      "hash": "d32958e0a133ba477271a3b0",
+      "tokens": 198
+    },
+    {
       "id": "behaviour/motion",
-      "heading": "Interaction construction",
-      "terms": "motion animation transition easing feedback dialog dialogs modal controls focus notification alerts performance latency assets",
-      "hash": "cf0da9a9586a4f63877e3299",
-      "tokens": 341
+      "heading": "Motion that explains a change",
+      "terms": "motion animate animated animation animations transition transitions easing popover popovers tooltip tooltips spring springs microinteractions emil interruptible",
+      "hash": "3f9ef14bb88d8e8e856a99b4",
+      "tokens": 175
     },
     {
       "id": "chat",

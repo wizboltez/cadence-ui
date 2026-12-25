@@ -7,9 +7,10 @@ const root = new URL('../skills/cadence-ui/',import.meta.url)
 const read = path=>readFileSync(new URL(path,root),'utf8').replaceAll('\r\n','\n')
 const hints = {
   'behaviour': [
-    ['flow','behaviour behavior architecture components interactions permission permissions state ownership'],
+    ['flow','behaviour behavior interactions permission permissions'],
     ['states','states loading empty failed failure error errors recovery retry refresh success offline pending submission'],
-    ['motion','motion animation transition easing feedback dialog dialogs modal controls focus notification alerts performance latency assets']
+    ['controls','feedback controls focus notification alerts semantic buttons forms dialog dialogs modal keyboard'],
+    ['motion','motion animate animated animation animations transition transitions easing popover popovers tooltip tooltips spring springs microinteractions emil interruptible']
   ],
   'chat': [['','chat inbox messaging messenger messages whatsapp discord channels conversation conversations composer unread drafts']],
   'direction': [
