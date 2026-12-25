@@ -19,6 +19,8 @@ Apply only states that can actually occur. Do not simulate a successful network 
 
 ## Interaction construction
 
+For repeated input, acknowledge immediately. Animate only a change that needs explaining. Anchor a menu to its trigger and let it reverse mid-transition. Try opening, closing and reopening quickly. The final focus, hit area and visible state must agree.
+
 - Use anchors for destinations, buttons for commands, associated labels and native selection controls for choices. Give each control one clear effect. Make button wording predict the result, such as “Save quote” or “Review order”.
 - Prefer a native dialog or the project's accessible primitive. Name the dialog. Move focus into it, keep modal focus inside, support dismissal where safe and return focus to the opener. Keep errors in context. Avoid irreversible defaults.
 - Announce short asynchronous outcomes through a status region. Reserve alerts for urgent failures. Keep important changes visible after transient feedback disappears.

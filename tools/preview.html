@@ -100,7 +100,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 <div class="wrap row">
   <div class="identity">
     <svg viewBox="0 0 40 40" fill="none" stroke-width="5.8" aria-hidden="true"><path d="M30 8A16 16 0 1 0 30 32" stroke="#f04b27"/><path d="M35 14A10 10 0 1 0 35 26" stroke="#191a18"/></svg>
-    <h1>Cadence UI</h1><span class="version">v0.1.0</span>
+    <h1>Cadence UI</h1><span class="version">v0.2.0</span>
   </div>
   <nav aria-label="Review skill">
     <button data-view="examples" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18M8 8V17"/></svg>Examples</button>
@@ -113,7 +113,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 <section id="examples" aria-label="Live examples">
   <div class="row">
     <div class="tabs" role="group" aria-label="Example">
-      <button data-demo="fieldwork" aria-pressed="true">Print festival</button>
+      <button data-demo="inbox" aria-pressed="true">Group inbox</button>
+      <button data-demo="fieldwork" aria-pressed="false">Print festival</button>
       <button data-demo="ledger" aria-pressed="false">Quote comparison</button>
     </div>
     <div id="viewmode" class="tabs" role="group" aria-label="Preview width">
@@ -123,7 +124,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
   </div>
   <p id="why"></p>
   <div class="preview" id="stage">
-    <iframe title="Print festival demo" id="fieldwork"></iframe>
+    <iframe title="Group inbox demo" id="inbox" style="height:clamp(590px,72vh,820px)"></iframe>
+    <iframe title="Print festival demo" id="fieldwork" hidden></iframe>
     <iframe title="Quote comparison demo" id="ledger" hidden></iframe>
   </div>
 </section>
@@ -155,7 +157,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 </section>
 <section id="source" hidden>
   <h2>Inside the skill</h2>
-  <p class="subtle">Start with SKILL.md for the workflow. The six guides cover specific design decisions. The TypeScript files generate and check themes. The demos, tests and evaluation briefs live outside the installable folder.</p>
+  <p class="subtle">The entry file takes 476 tokens. One optional product guide adds 187 to 220 tokens. Counts use o200k_base. The demos, tests and evaluation briefs stay outside the installed skill.</p>
   <details id="guide"><summary>Try it in a project</summary>
     <p>Copy the complete <code>skills/cadence-ui</code> folder from the repository into your project's <code>.agents/skills/</code> directory. See README.md for the commands.</p>
     <p><code>Use $cadence-ui to redesign this comparison for a buyer on a phone. Keep the brand and existing behaviour. Test the smallest screen.</code></p>
@@ -187,11 +189,13 @@ function choose(attr,fn){
   }
 }
 choose('view',id=>{all('main>section').forEach(s=>s.hidden=s.id!==id);fit()})
-const demos=['fieldwork','ledger']
-const captions={fieldwork:'A two-ink masthead sets the tone. Filter the programme by day and save a session to build your own schedule.',
+const demos=['inbox','fieldwork','ledger']
+const captions={inbox:'Start a reply, switch groups and come back. Your draft stays with the right conversation. This demo uses local sample data.',
+  fieldwork:'A two-ink masthead sets the tone. Filter the programme by day and save a session to build your own schedule.',
   ledger:'Aligned totals make the choices easy to compare. Change 12 packs to 18, then try saving the cheapest supplier.'}
-let current='fieldwork'
+let current='inbox'
 function fit(){
+  if(current==='inbox')return
   const frame=$(current)
   if(frame.offsetWidth&&frame.contentDocument?.body){
     const doc=frame.contentDocument

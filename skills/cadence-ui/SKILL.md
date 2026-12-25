@@ -1,6 +1,6 @@
 ---
 name: cadence-ui
-description: Design, implement, redesign or critique web UI and UX. Use for distinctive responsive pages and components, visual direction from a brief or screenshots, typography, palette and icon choices, semantic design tokens, interaction states, accessibility reviews and rendered frontend polish. Applies to dashboards, developer tools, stores, events, portfolios and creative apps. Skip backend-only changes, standalone artwork and unrelated writing.
+description: Design, implement or review web UI and UX. Use for responsive product flows, visual polish, themes and accessibility. Skip backend-only work and standalone artwork.
 ---
 
 # Cadence UI
@@ -9,38 +9,30 @@ Start with the decision a person needs to make. Give the part that helps them ma
 
 ## Set the scope
 
-- **Review or plan only** → inspect available evidence, rank findings and stop before edits. For each finding give the observed problem and location, impact, smallest useful change and a way to verify it. State effort, risk and confidence when ranking trade-offs. Separate hypotheses from observed failures.
-- **Design or tokens only** → give a direction, meaningful sample content and requested specifications or artifacts. Skip app changes.
-- **Build or improve** → inspect the current route, adjacent components, theme, content and tools. Record the existing behaviour before changing it. Implement and verify the smallest complete path. Preserve existing contracts and user edits.
-- **Narrow request** → keep everything outside that request stable. For a font-only change keep colours, content, layout and behaviour intact, checking for new wrapping.
+- Review only. Rank issues by impact, effort and confidence. Give evidence, a focused fix and a check. No edits.
+- Design or tokens only. Return the requested artifact. Keep narrow changes narrow.
+- Build or improve. Inspect the existing flow, components and constraints. Preserve brand, contracts and user edits. For a whole product, map routes, actions and return paths. Distinguish observed screens from proposals.
 
-Resolve intent from the prompt and project. Ask only when an unresolved choice changes the outcome materially. Keep an ordinary design pass short. Avoid making the user approve routine steps.
+## Read on demand
 
-## Select the minimum useful reading
+Skip guides for simple fixes. Otherwise open the closest match. Add another only for a separate unresolved decision. Borrow the useful behaviour or visual relationship behind a reference. Keep the project’s identity.
 
-Read a single relevant guide first. Add another only for a separate problem. Use at most three per pass. Reuse the rules here for routine verification.
+- [Feeds and photos · LinkedIn, Instagram](references/feeds.md)
+- [Chat and channels · WhatsApp, Discord](references/chat.md)
+- [Discussion threads · Reddit](references/threads.md)
+- [Video and listening · YouTube, Spotify](references/media.md)
+- [Workspaces · GitHub, Linear](references/workspace.md)
+- [Other layouts and density](references/surfaces.md)
+- [Art direction](references/direction.md)
+- [Brand, type and icons](references/visual-system.md)
+- [Theme generation](references/tokens.md)
+- [States and motion](references/behaviour.md)
+- [Detailed audit](references/review.md)
 
-| Need | Read | Decision to take away |
-| --- | --- | --- |
-| Vague brief, inspiration images, generic results | [Direction](references/direction.md) | Choose the focal object and visual idea |
-| Product flow, layout, density or breakpoints | [Surfaces](references/surfaces.md) | Decide what stays together and what moves |
-| Type, palette, icon family or imagery | [Visual system](references/visual-system.md) | Assign roles and resolve visual conflicts |
-| A new theme or machine-readable tokens | [Tokens](references/tokens.md) | Generate, customise and check actual pairs |
-| Forms, async content, motion or implementation | [Behaviour](references/behaviour.md) | Connect states and handle recovery |
-| Audit, accessibility, regression or final polish | [Review](references/review.md) | Test, fix and retest the riskiest decisions |
+## Compose and verify
 
-For example, a pricing comparison usually needs Surfaces and Behaviour. A reference-led storefront might need Direction, Visual system and Surfaces. A typography audit needs Visual system and Review. Load the [direction catalogue](assets/directions.json) only for a new visual language, or query it with `node scripts/cadence.mts list` from this directory.
+Use realistic content lengths. When open, compare two reading orders. Lead with the task, group by alignment and spacing, and give one useful detail personality. Keep repeated actions fast and stable. Avoid filler cards and invented metrics.
 
-## Compose the screen
+For builds, use semantic controls with visible focus and feedback. Check the main action, keyboard, empty, loading, success and recovery states where relevant. Render at requested widths, otherwise narrow and wide. Inspect contrast, wrapping and reduced motion. Run focused checks, fix regressions and retest.
 
-1. Identify the audience, moment, first question, primary action and visible result. Decide what someone should see first, second and third. For a reading experience, the content itself can be the destination.
-2. Preserve the project's visual language, supplied references and brand constraints. Distinguish non-negotiable elements from flexible choices. When the direction is open, consider two different compositions and choose the one that makes the task easier. Give a short rationale when it helps.
-3. Use meaningful content at real lengths. Pick a distinctive detail grounded in the product, such as a proof sheet for a print order or a time rail for a conference. Echo it once where it helps orientation. Keep competing decoration quiet.
-4. Establish hierarchy through position, scale, space and contrast. Make the strongest relationship visible before adding boxes. Give each colour, icon, type style and motion a role. Omit generic introductions, repeated filler cards and made-up testimonials or metrics.
-5. Design the narrow layout alongside the wide one. Preserve the action and the information needed to trust it. Use real controls, semantic structure, keyboard access and visible feedback. Follow the existing stack. Fit new tokens to the project instead of replacing its theme.
-
-## Close the loop
-
-For implementation work, run the project's checks. Render the changed surface if possible. Exercise the main action, a failure or edge case, keyboard navigation and relevant empty/loading/success states. Inspect narrow and wide layouts, including 320, 768, 1024 and 1440 CSS px for full pages. Check contrast, focus, long content and reduced motion. Inspect the rendered result visually, fix concrete problems and rerun affected checks.
-
-Hand back what changed, the most important design decision, evidence from actual checks, and meaningful gaps. Label prototypes and sample content. Never imply that token tests proved the whole interface accessible or that a screenshot verified interaction.
+Briefly report the key decision, checks and limits. Label sample data. Avoid dumping guides, logs or unchanged code.

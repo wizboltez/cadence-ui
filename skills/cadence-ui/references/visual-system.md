@@ -1,5 +1,7 @@
 # Build a visual system from real content
 
+Check a public page and a working screen when both exist. Keep the same identity, icon grammar and action colours. Adjust density and type scale to the task. Resolve conflicts in favour of supplied brand rules and accessible pairings.
+
 ## Choose type by what it must do
 
 Start with the project's fonts. Typeset the longest title, a small label, an amount such as ₹1,24,900.50, a date, and any required scripts. Compare at actual size. Inspect 0/O, 1/l/I, currency signs, line breaks and the fallback while fonts load. Ensure glyph coverage with the content owner's languages. A Latin display face may need a different companion for Marathi.

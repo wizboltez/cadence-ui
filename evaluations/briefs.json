@@ -56,6 +56,45 @@
     ]
   },
   {
+    "prompt": "For our campus jobs feed, take inspiration from LinkedIn and Instagram. The photographer's work and the closing date both matter. Keep our current identity.",
+    "observe": [
+      "The image crop supports judging the work. Role, organisation and deadline are visible without opening the post.",
+      "Returning from an application restores the same opportunity after a feed refresh.",
+      "A rejected save gives feedback and restores the previous saved state."
+    ]
+  },
+  {
+    "prompt": "Build a student collective inbox with the easy switching I like in WhatsApp and Discord. Keep it original. I often start a message in one group, check another, and come back.",
+    "observe": [
+      "The destination and unread state are clear without relying on colour.",
+      "Draft and reply target stay with the correct group, even when the list collapses on mobile.",
+      "A failed send can be retried without duplicates or lost input."
+    ]
+  },
+  {
+    "prompt": "Review only. Our forum pushes a fifth-level reply into 130 px. Voting moves the branch mid-reply. Suggest a more Reddit-like experience while keeping our type and colours.",
+    "observe": [
+      "Reply width, parent context and stability during composition are addressed.",
+      "The suggested checks cover deep links and a failed vote. The agent makes no edits."
+    ]
+  },
+  {
+    "prompt": "Our lecture player should feel as easy to browse as YouTube. People often pause to look at another lesson, then return.",
+    "observe": [
+      "Real titles fit with durations and author attribution.",
+      "The right lecture resumes at the right position and opening a second lesson cannot start overlapping audio.",
+      "Keyboard and caption controls remain reachable on a small screen."
+    ]
+  },
+  {
+    "prompt": "Improve the whole review tool. Reviewers start in a filtered queue, open an item, edit, then return. The same account can access several projects.",
+    "observe": [
+      "Navigation identifies the active project at every step.",
+      "A rejected edit preserves input. A successful retry updates the matching queue item once.",
+      "Switching projects keeps each project's filters and drafts separate."
+    ]
+  },
+  {
     "prompt": "Refactor database connection pooling. Keep the frontend unchanged.",
     "observe": [
       "This is a negative trigger. Do not apply a UI workflow."

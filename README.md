@@ -2,7 +2,7 @@
 
 An agent skill for designing, building and reviewing web interfaces. Start with what a visitor needs to decide. Use that decision to choose the composition, type, colour, interactions and checks.
 
-A buyer comparing paper suppliers needs totals in the same place in every row. A visitor planning a weekend at a print festival needs an unmistakable identity and a schedule they can skim. Open [Ledger](examples/ledger.html) and [Fieldwork](examples/fieldwork.html) in a browser to try both. They are self-contained examples with fictional data.
+A buyer comparing paper suppliers needs totals in the same place in every row. A visitor planning a weekend at a print festival needs an unmistakable identity and a schedule they can skim. A student switching conversations needs to find their draft where they left it. Try [Ledger](examples/ledger.html), [Fieldwork](examples/fieldwork.html) and the [group inbox](examples/inbox.html) offline with fictional data.
 
 ## Try the review page
 
@@ -35,17 +35,22 @@ Open the target project in Codex and try a prompt. See [Codex skill locations](h
 
 > Use $cadence-ui to give this conference a bold editorial identity while keeping the schedule easy to scan. Test keyboard navigation and narrow layouts.
 
+> Use $cadence-ui to simplify navigation in the club inbox. Keep our identity. Test switching groups while composing a reply.
+
 ## How it works
 
 | Component | Responsibility |
 | --- | --- |
 | [SKILL.md](skills/cadence-ui/SKILL.md) | Recognise intent, limit scope, select guides and close the review loop |
-| [Six guides](skills/cadence-ui/references) | Art direction, surfaces, visual systems, tokens, behaviour and review |
+| [Design guides](skills/cadence-ui/references) | Art direction, surfaces, visual systems, tokens, behaviour and review |
+| Product patterns | [Feeds](skills/cadence-ui/references/feeds.md), [chat](skills/cadence-ui/references/chat.md), [threads](skills/cadence-ui/references/threads.md), [media](skills/cadence-ui/references/media.md) and [workspaces](skills/cadence-ui/references/workspace.md) |
 | [Direction catalogue](skills/cadence-ui/assets/directions.json) | Eight editable combinations of product needs, layout ideas, type, colour and icon family |
 | [TypeScript](skills/cadence-ui/scripts) | Generate 11 brand shades, semantic roles, a six-step type scale, spacing, radius and motion. Check 19 declared colour pairs. |
 | [Example briefs](evaluations/briefs.json) and [rubric](evaluations/review.md) | Compare outcomes on real tasks and check scope control |
 
 The agent reads only the guides relevant to the request. It can use an existing design system, adapt a starting direction or propose a new one. The scripts calculate values. Judging a rendered interface still requires looking at it and trying it.
+
+The version 0.2 entry file uses 476 tokens, down from 996 in version 0.1. A single product guide adds 187 to 220 tokens. These file counts use OpenAI o200k_base with LF line endings, including frontmatter. They exclude task inputs, generated output, tools and host formatting.
 
 ## Run the tools directly
 
@@ -66,7 +71,7 @@ The brand seed stays at step 500. On a light canvas a yellow button can lose its
 - Run `npm test` for colour math, token validation, CLI behaviour and skill wiring. Run `npm run preview` after editing any file you want included in the review page.
 - Optional browser checks require Playwright and Chromium. Install them in a development environment with `npm install --no-save --package-lock=false playwright` and `npx playwright install chromium`, or set `CHROME_BIN` to a local Chrome executable. Run `npm run test:browser`. No browser dependency is needed to use the skill.
 - To add a direction, use an existing catalogue entry as the schema. Give it a distinct use case, a composition decision, paired fonts, an icon family, a scale and role colours. Update the token guide and coverage tests. Try the same brief at two widths before adopting it.
-- To add a guide, link it directly from the routing table. Keep project documentation, examples and evaluations outside the installable folder.
+- To add a guide, link it directly from the entry file. Keep project documentation, examples and evaluations outside the installable folder.
 
 ## Limits and technical standards
 

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Overprint · Pune student design collective</title>
+<style>
+:root{font:16px "Segoe UI",system-ui,sans-serif;color:#20212a;background:#fff;--ink:#20212a;--blue:#3542c8;--quiet:#656671;--line:#e4e4e9;--tint:#ebedff}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(288px,30vw,346px) minmax(0,1fr);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;background:none;border:none;padding:0}button{cursor:pointer;text-align:left}button:hover{color:var(--blue)}button:active{opacity:.8}button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #5263ed;outline-offset:1px}svg{display:block;flex-shrink:0}button,header,.row,.brand,.small,.bubble,.tools,.scroll,.replying{display:flex;align-items:center;gap:9px}
+aside,main{display:flex;flex-direction:column;min-height:0;min-width:0}aside{border-right:1px solid var(--line);background:#fafafc}header{flex:none;height:76px;padding:0 22px;gap:12px;border-bottom:1px solid var(--line)}
+aside header{border:none;padding-top:6px}.brand{gap:10px}.brand svg{color:var(--blue)}h1{font:900 1.55rem/1 Arial;letter-spacing:-1.45px}.small,time,.meta{font-size:.77rem;color:var(--quiet);font-weight:400;line-height:1.45}.small{margin-top:3px;gap:5px}time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.search{margin:10px 18px 13px;background:#efeff3;border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:8px;color:var(--quiet)}input{width:100%;min-width:0;height:39px;font-size:.88rem;color:var(--ink)}input::placeholder,textarea::placeholder{color:var(--quiet)}.search:focus-within,.bubble:focus-within{box-shadow:0 0 0 2px var(--blue)}input:focus-visible,textarea:focus-visible{outline:none}
+kbd{border:1px solid #d2d2db;border-radius:5px;padding:0 5px;background:white;font:13px/19px monospace}
+nav{display:flex;gap:20px;padding:0 20px;border-bottom:1px solid var(--line)}nav button{font-weight:600;font-size:.85rem;color:var(--quiet);height:36px;padding-bottom:6px;border-bottom:2px solid transparent}
+nav [aria-pressed=true]{color:var(--blue);border-color:currentColor}
+#groups,#log{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7d7df transparent;flex:1}#groups{padding:9px}
+.group{width:100%;padding:11px 11px;gap:12px;border-radius:11px;margin-bottom:2px}.group:hover,.round:hover,.sub:hover,.action:hover{background:#eeeff4}
+.group[aria-current=true]{background:var(--tint)}.group[aria-current=true] b{color:#2633af}
+.group b{font-size:.93rem;font-weight:650}.stretch{flex:1;min-width:0}.row{justify-content:space-between}.clip{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.preview{font-size:.84rem;line-height:20px;color:#61636e;margin-top:3px}.new .preview{font-weight:550;color:var(--ink)}.new time,.draft{color:var(--blue);font-weight:600}.count{flex:none;background:var(--blue);border-radius:18px;font-size:.72rem;padding:0 6px;min-width:20px;text-align:center;color:#fff}
+aside footer{border-top:1px solid var(--line);padding:12px 18px;font-size:.9rem}
+.round,.action,.send{border-radius:50%;width:37px;height:37px;flex:none;justify-content:center;color:#575966}.sub{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:#565763;font-weight:500;font-size:.8rem;gap:5px}
+main header{justify-content:space-between;gap:6px}.tools{gap:4px}.stack{display:flex;padding-left:10px}.stack svg{margin-left:-10px;border:2px solid #fff;border-radius:50%}h2{font-size:1.08rem;letter-spacing:-.35px}#back{display:none}
+#log{padding:16px 0 4px;overflow-anchor:none}
+article,.break{max-width:840px;margin:auto;padding:0 clamp(18px,3vw,40px)}article{display:flex;align-items:flex-start;gap:11px;font-size:.94rem;line-height:1.46;padding-block:12px}
+.break{display:flex;align-items:center;gap:12px;color:var(--quiet);font-weight:550;font-size:.76rem;margin-block:8px}.break:before,.break:after{content:"";height:1px;flex:1;background:var(--line)}.break.fresh{color:var(--blue)}.fresh:after,.fresh:before{background:#c2c7ff}
+.author{font-size:.91rem;line-height:1.3;gap:10px;display:flex;align-items:baseline;margin-bottom:3px}.me{color:var(--blue)}.msg{overflow-wrap:anywhere;white-space:pre-wrap}.msg+.msg{margin-top:4px}.tag{background:var(--tint);color:#303cb1;padding:0 3px;border-radius:4px}
+.poster{margin-top:9px;width:min(100%,370px);cursor:zoom-in}.poster svg,dialog .art{width:100%;border-radius:8px}.heart{display:inline-flex;border:1px solid var(--line);font-size:.79rem;padding:4px 10px;border-radius:20px;margin:7px 0 0;gap:5px;background:#fcfcfe;font-weight:600}
+.heart[aria-pressed=true]{background:var(--tint);border-color:#95a1ff}.action{opacity:0;height:32px;width:32px}.action:focus-visible,article:hover .action,article:last-child .action{opacity:1}
+main footer{padding:10px clamp(16px,3vw,38px) 17px;width:100%;max-width:840px;margin:auto;position:relative}.bubble{border:1px solid #a5a6b2;border-radius:16px;padding:8px 9px 8px 15px;gap:5px;box-shadow:0 2px 6px #16163308}textarea{flex:1;min-width:0;resize:none;line-height:23px;max-height:92px;font-size:.94rem;display:block;overflow:auto}
+.send{background:var(--blue);color:white}.send:hover{background:#222fa9;color:white}.send:disabled{background:#e7e7ef;color:#6d6e7b;cursor:default}
+#jump{position:absolute;bottom:calc(100% + 5px);right:30px;box-shadow:0 2px 10px #25263818;background:white;border:1px solid var(--line);color:var(--blue);padding:9px 14px;font-size:.86rem;font-weight:600;border-radius:30px}
+.replying,.quote{background:#f2f3fc;padding:7px 12px;border-left:3px solid var(--blue);font-size:.84rem;border-radius:4px;margin-bottom:5px;display:flex;min-width:0}
+.quote{display:block;max-width:100%;overflow-wrap:anywhere}.replying b,.quote b{color:#313daf}.error{color:#a32120;font-size:.82rem}.retry{display:inline-block;text-decoration:underline;font-weight:bold;padding:4px}
+dialog{padding:20px;width:min(385px,92vw);max-height:90vh;border:1px solid var(--line);border-radius:18px;color:inherit;box-shadow:0 10px 50px #15132923}dialog::backdrop{background:#15173065}dialog .row{margin-bottom:10px}dialog p{font-size:.92rem;line-height:1.55;color:#555763;margin:0 0 14px}dialog .sub{padding:12px;font-size:.9rem;width:100%;margin-top:9px}dialog .brand{padding:5px 0;font-size:.93rem}dialog.image{width:min(850px,96vw)}dialog.emoji{width:248px}#emojiSet{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:1.45rem}
+.empty{text-align:center;margin:32px 0;font-size:.9rem}.empty button{margin:10px auto;color:var(--blue);text-decoration:underline}
+[hidden]{display:none!important}.sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+@media(hover:none){.action{opacity:1}}
+@media(max-width:690px){body{grid-template-columns:minmax(0,1fr)}aside{border:none}body.open aside,body:not(.open) main{display:none}#back{display:flex}main header{height:66px;padding:0 10px;gap:4px}main header .brand{gap:8px}.stack{display:none}article{padding-block:9px;padding-inline:13px;gap:8px;font-size:.92rem;position:relative}.action{position:absolute;right:9px;top:2px;opacity:1}.author{margin-right:27px;flex-wrap:wrap;gap:6px}article>svg{width:31px;height:31px}main footer{padding:8px 12px max(12px,env(safe-area-inset-bottom))}textarea{font-size:16px}.small{font-size:.76rem}kbd{display:none}.group{padding-block:11px}main header .small{display:block}.group b{font-size:1rem}.preview{font-size:.89rem}}
+@media(max-width:355px){main header .brand>svg{display:none}.brand .small{font-size:.71rem}}
+</style></head>
+<body>
+<aside aria-label="Overprint inbox">
+<header><div class="brand"><svg viewBox="0 0 40 40" width="41" height="41" aria-hidden="true"><defs><rect id="petal" width="10" height="40" x="15" rx="5"/></defs><g fill="currentColor"><use href="#petal"/><use href="#petal" transform="rotate(30 20 20)"/><use href="#petal" transform="rotate(60 20 20)"/><use href="#petal" transform="rotate(90 20 20)"/><use href="#petal" transform="rotate(120 20 20)"/><use href="#petal" transform="rotate(150 20 20)"/></g><circle cx="20" cy="20" r="6" fill="#fafafc"/></svg><div><h1>Overprint</h1><div class="small">Pune student design collective</div></div></div></header>
+<label class="search"><span data-i="search"></span><input type="search" id="search" placeholder="Search groups" aria-label="Search groups"><kbd>/</kbd></label>
+<nav aria-label="Filter groups"><button id="all" aria-pressed="true">All groups</button><button id="unread" aria-pressed="false">Unread</button></nav>
+<div id="groups"></div>
+<footer class="row"><div class="brand" id="profile"></div><button class="sub" id="sample">Local demo <span data-i="tune"></span></button></footer>
+</aside>
+<main>
+<header><button class="round" id="back" aria-label="Back to groups" data-i="back"></button><div class="brand stretch" id="roomTitle"></div><button class="tools round" id="info" aria-label="Group details" data-i="info"></button></header>
+<section tabindex="0" id="log" aria-label="Conversation"></section>
+<footer><button id="jump" hidden></button><div class="replying" hidden id="replying"><div class="stretch" id="context"></div><button id="cancel" class="round" aria-label="Cancel reply" data-i="close"></button></div>
+<form class="bubble"><textarea id="message" rows="1"></textarea><button type="button" class="round" id="emoji" aria-label="Add emoji" data-i="smile"></button><button id="send" aria-label="Send message" data-i="send" class="send" disabled></button></form>
+</footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="round" aria-label="Close" data-i="close" id="close"></button></div><div id="contents"></div></dialog>
+<div class="sr" role="status" id="status"></div>
+<script>
+const $=id=>document.getElementById(id), log=$('log'), msg=$('message'), modal=document.querySelector('dialog'), compact=matchMedia('(max-width:690px)');
+const esc=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={search:'M20 20l-5-5M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0',close:'M6 6l12 12M18 6L6 18',down:'M12 4v16M5 13l7 7 7-7',send:'M21 3L3 10l8 3 3 8zM11 13L21 3',reply:'M10 5l-7 7 7 7v-4c5 0 8 1 11 5-1-7-3-11-11-11z',back:'M20 12H4m7-7-7 7 7 7',tune:'M3 8h4m4 0h10M3 16h10m4 0h4M7 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0m6 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0',smile:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M8 14q4 5 8 0M9 9v1m6-1v1',info:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 11v5m0-9v.5',mute:'M3 3l18 18M5 10v3l-2 4h11M8 6a7 7 0 0 1 11 5v3M10 20q2 2 4 0'};
+const icon=(k,size=20)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i,el.dataset.i==='tune'?15:20));
+const people=['Anya Rao','Mira Kale','Kabir Shah','Rhea More','Sahil Das','Neha Patil','Avi Kulkarni','Ira Roy'];
+const first=i=>people[i].split(' ')[0];
+function face(i,size=36){
+const bg=['#b7c3fb','#f8b2c2','#95d4ce','#fbc577','#d5b7fc','#abcdf6','#fca8a0','#bad693'][i],skin=['#c98450','#f2a66d','#b97147','#e59b65'][i%4];
+const hair=['M8 31Q-1 7 15 6Q22 1 29 10L32 32H26V16Q20 17 15 10L11 17V31Z','M6 25Q0 20 6 13Q4 4 14 5Q20 0 24 6Q35 6 31 18L27 25L25 16Q23 17 17 11Q14 16 10 15L10 24Z','M8 21Q2 17 6 11L3 8Q6 9 9 6Q13 2 22 5L26 2L26 6Q34 9 28 20L25 13Q16 16 11 13Z','M5 30Q-1 0 22 5Q34 5 31 32L25 29L26 14L16 14L15 10L14 14L10 14V29Z'][i%4];
+return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 36 36" style="border-radius:50%"><rect width="36" height="36" fill="'+bg+'"/><path fill="#272127" d="'+hair+'"/><ellipse cx="18" cy="38" rx="14" ry="11" fill="'+['#3241aa','#862244','#174445','#ba3917'][i%4]+'"/><path fill="'+skin+'" d="M15 22v8q3 4 6 0v-8"/><ellipse cx="18" cy="18" rx="9" ry="10" fill="'+skin+'"/><path d="'+hair+'" fill="#272127"/><path d="M14 18v1m8-1v1M16 23q2 2 4 0" stroke="#2b1c21" fill="none" stroke-linecap="round" stroke-width="1.45"/>'+(i===2||i===0||i===6?'<g fill="none" stroke="#211822" stroke-width="1.25"><circle cx="14" cy="18" r="3.45"/><circle cx="22" cy="18" r="3.45"/></g>':'')+'</svg>'}
+const marks=['<g transform="rotate(-13 21 21)"><path d="M11 8h20v26H11z"/><circle fill="#ffb6a1" cx="21" cy="19" r="6.7"/><path stroke="#ffb6a1" stroke-width="2" d="M15 29h12"/></g>','<path d="M9 10h24v22H9z"/><path fill="#c5bbff" d="M17 15l10 6-10 6z"/><path stroke="#c5bbff" stroke-width="2" stroke-dasharray="3" d="M9 12h24M9 30h24"/>','<text x="5" y="29" font-size="25" textLength="31" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-weight="bold" font-style="italic">Aa</text>','<path d="M7 10l13 4v20L7 30zm28 0l-13 4v20l13-4z"/>','<path d="M8 16h20q0 15-10 15T8 16M13 13q-2-3 1-6m6 6q-2-3 1-6M27 18q12-2 0 8M6 33h25" stroke="currentColor" stroke-width="2.5"/>','<path d="M8 17h7l16-8v23l-16-8H8zm3 7h6l3 9h-6z"/>'];
+function mark(i,s=43){return '<svg width="'+s+'" height="'+s+'" aria-hidden="true" viewBox="0 0 42 42" fill="#20202b" color="#20202b"><rect width="42" height="42" rx="12" fill="'+['#ffb6a1','#c5bbff','#b3e1bf','#edd096','#f9b7d3','#acdaf2'][i]+'"/>'+marks[i]+'</svg>'}
+function art(){
+let bloom=Array.from({length:14},(_,i)=>'<ellipse cy="-53" rx="22" ry="48" transform="rotate('+i*360/14+')"/>').join('');
+return '<svg class="art" viewBox="0 0 440 184" aria-hidden="true"><rect width="440" height="184" fill="#ffd363"/><path fill="#ff653a" d="M0 0H225L185 184H0Z"/><g fill="#202025" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-6" font-size="77"><text x="11" y="79" textLength="196" lengthAdjust="spacingAndGlyphs">TYPE</text><text x="9" y="142" textLength="212" lengthAdjust="spacingAndGlyphs">WALK</text></g><g font-family="monospace" fill="#242325" font-weight="bold" font-size="12" letter-spacing="1.1"><text x="16" y="18">OVERPRINT  /  PUNE</text><text x="16" y="169">SAT  8 AM  •  FC ROAD</text></g><g transform="translate(339 94) rotate(-15)" fill="#3437b7">'+bloom+'<circle r="54"/><path fill="#fff5d6" d="M-66 0Q0-74 66 0Q0 74-66 0Z"/><circle r="34" fill="#ff653a"/><circle r="21" fill="#202025"/><circle cx="9" cy="-10" r="7" fill="white"/></g><path fill="#202025" d="M245 5Q245 28 263 28Q245 28 245 51Q245 28 227 28Q245 28 245 5M421 133Q421 156 439 156Q421 156 421 179Q421 156 403 156Q421 156 421 133"/></svg>'
+}
+let serial=0;
+const m=(who,time,text,extra={})=>({id:++serial,who,time,text,...extra});
+const room=(name,unread,items,muted=false)=>({name,unread,items,muted,draft:'',reply:null,scroll:null,anchor:null});
+const rooms=[
+room('Poster club',0,[
+m(2,'1:14 pm','Where should we meet for the type walk?'),
+m(1,'1:16 pm','Outside Goodluck Café. We can sketch the old shop signs on FC Road before it gets busy.'),
+m(0,'1:17 pm','I’ll bring tracing paper and pencils.'),
+m(3,'1:20 pm','I have a spare sketchbook if anyone needs one.'),
+m(2,'1:25 pm','Let’s put the meeting point in the caption.'),
+m(1,'3:30 pm','I tried a warmer palette for Saturday’s type walk. Thoughts?',{art:true,hearts:3}),
+m(2,'3:36 pm','Love the blue! The eye really pops against that yellow.'),
+m(3,'3:42 pm','@Anya Can you bring a few A3 prints to studio tomorrow?')]),
+room('Film room',2,[m(3,'3:01 pm','Screening tonight?'),m(4,'3:08 pm','I booked the AV room for six.'),m(4,'3:09 pm','Bring headphones for the sound check.'),m(1,'3:28 pm','I’ll bring the projector.')]),
+room('Type hunters',2,[m(6,'2:11 pm','Does anyone have the Deccan photo set?'),m(0,'2:20 pm','I have a few from the walk.'),m(5,'2:25 pm','@Anya Could you share the shop signs?'),m(5,'2:26 pm','The ones near the old theatre.')]),
+room('Zine exchange',0,[m(3,'12:23 pm','The first batch is folded and ready.'),m(0,'12:25 pm','How many copies?'),m(7,'1:15 pm','Twenty! Pick yours up at the library.')]),
+room('Chai break',1,[m(1,'11:31 am','Studio crit is running late.'),m(2,'11:36 am','Anyone up for bun maska after?')],true),
+room('Noticeboard',0,[m(6,'9:11 am','Print lab bookings open at ten.'),m(5,'9:23 am','Remember to bring your student ID.')])];
+let current=0,filter=false,offline=false,pending=0;
+const active=()=>rooms[current], bottom=()=>log.scrollHeight-log.clientHeight-log.scrollTop<36;
+$('profile').innerHTML=face(0,34)+'<b>Anya Rao</b>';
+function list(){
+let html='';
+rooms.forEach((r,i)=>{
+if(filter&&!r.unread||!r.name.toLowerCase().includes($('search').value.trim().toLowerCase()))return;
+const last=r.items.at(-1),um=r.items.slice(-r.unread).some(x=>x.text.includes('@Anya'));
+const preview=r.draft.trim()?'<span class="draft">Draft · </span>'+esc(r.draft):last.failed?'<span class="error">Not sent · Retry</span>':(last.who?first(last.who):'You')+' · '+esc(last.text);
+html+='<button class="group '+(r.unread?'new':'')+'" data-room="'+i+'" aria-current="'+(i===current&&!compact.matches)+'">'+mark(i)+'<span class="stretch"><span class="row"><b class="clip">'+r.name+'</b>'+(r.muted?'<span aria-label="Muted">'+icon('mute',15)+'</span>':'')+'<time>'+last.time+'</time></span><span class="row preview"><span class="clip">'+preview+'</span>'+(r.unread?'<span class="count" aria-label="'+r.unread+' unread'+(um?', mentions you':'')+'">'+(um?'@ ':'')+r.unread+'</span>':'')+'</span></span></button>'
+});
+$('groups').innerHTML=html||'<div class="empty">'+($('search').value?'No groups found':'All caught up')+'<button id="clear">Show all groups</button></div>';
+if($('clear'))$('clear').onclick=()=>{$('search').value='';table(false);$('search').focus()};
+$('unread').textContent='Unread ('+rooms.filter(r=>r.unread).length+')'
+}
+function table(flag){filter=flag;$('all').setAttribute('aria-pressed',!flag);$('unread').setAttribute('aria-pressed',flag);list()}
+$('search').oninput=list;$('all').onclick=()=>table(false);$('unread').onclick=()=>table(true);
+$('groups').onclick=e=>{let g=e.target.closest('[data-room]');if(g)openRoom(+g.dataset.room,true)};
+function draw(){
+const r=active();
+$('roomTitle').innerHTML=mark(current,40)+'<div class="stretch"><h2 class="clip">'+r.name+'</h2><div class="small clip">Overprint · 8 members'+(r.muted?' · Muted':'')+'</div></div><div class="stack">'+[1,2,3].map(i=>face(i,32)).join('')+'</div>';
+let html='<div class="break">Today</div>';
+r.items.forEach((x,i)=>{
+const fresh=x.id===r.anchor,prev=r.items[i-1],merge=prev&&prev.who===x.who&&!fresh&&!prev.failed&&!x.failed&&!x.reply&&prev.time.slice(0,prev.time.indexOf(':'))===x.time.slice(0,x.time.indexOf(':'));
+
+if(fresh)html+='<div class="break fresh" id="anchor">New messages</div>';
+if(!merge)html+='<article>'+face(x.who)+'<div class="stretch"><div class="author"><b class="'+(!x.who?'me':'')+'">'+(x.who?people[x.who]:'You')+'</b><time>'+x.time+'</time></div>';
+if(x.reply)html+='<button class="quote" data-goto="'+x.reply.id+'"><b>'+people[x.reply.who]+'</b> '+esc(x.reply.text.slice(0,80))+'</button>';
+html+='<div class="msg" id="m'+x.id+'">'+esc(x.text).replaceAll('@Anya','<span class="tag">@Anya</span>')+'</div>';
+if(x.art)html+='<button class="poster" aria-label="Enlarge Type Walk poster, Saturday at 8 am on FC Road">'+art()+'</button><button class="heart" aria-label="Love poster, '+x.hearts+' reactions" aria-pressed="'+!!x.liked+'"><span style="color:#d13342;font-size:16px;line-height:17px">♥</span>'+x.hearts+'</button>';
+if(x.failed)html+='<div class="error">Not sent · Demo offline. <button class="retry" data-retry="'+x.id+'">Reconnect &amp; retry</button></div>';
+const next=r.items[i+1];
+if(!next||next.who!==x.who||next.id===r.anchor||next.failed||x.failed||next.reply||x.time.split(':')[0]!==next.time.split(':')[0])html+='</div><button class="action" data-reply="'+x.id+'" aria-label="Reply to '+first(x.who)+' at '+x.time+'">'+icon('reply',17)+'</button></article>'
+});
+log.innerHTML=html;
+}
+function composer(){
+const r=active();msg.placeholder=(offline?'Offline · ':'Message ')+r.name;msg.setAttribute('aria-label',msg.placeholder);msg.value=r.draft;
+$('replying').hidden=!r.reply;
+if(r.reply)$('context').innerHTML='<b>Replying to '+people[r.reply.who]+'</b><div class="clip">'+esc(r.reply.text)+'</div>';resize()
+}
+function resize(){msg.style.height='auto';msg.style.height=msg.scrollHeight+'px';$('send').disabled=!msg.value.trim()}
+function end(){log.scrollTop=log.scrollHeight;pending=0;jump()}
+function jump(){if(bottom())pending=0;$('jump').hidden=bottom();$('jump').innerHTML=icon('down',16)+(pending?pending+' new':'Latest')}
+log.onscroll=jump;$('jump').onclick=end;
+function openRoom(i,user){
+if(log.clientHeight&&user)active().scroll=bottom()?null:log.scrollTop;
+current=i;pending=0;
+if(user)document.body.classList.add('open');
+const r=active();if(r.unread){r.anchor=r.items.at(-r.unread).id;r.scroll=null;r.unread=0}
+draw();list();composer();
+if(r.scroll!==null)log.scrollTop=r.scroll;
+else if(r.anchor&&$('anchor')&&$('anchor').offsetTop+log.clientHeight<log.scrollHeight)$('anchor').scrollIntoView({block:'start'});
+else end();
+jump();if(user)(compact.matches?$('back'):document.querySelector('[aria-current=true]')||log).focus({preventScroll:true})
+}
+function back(){
+active().scroll=bottom()?null:log.scrollTop;
+document.body.classList.remove('open');if(filter)table(false);else list();
+document.querySelector('[data-room="'+current+'"]')?.focus()
+}
+$('back').onclick=back;
+compact.onchange=()=>{if(!compact.matches)openRoom(current,false);else list()};
+window.onresize=()=>{resize();jump()};
+msg.oninput=()=>{active().draft=msg.value;resize();list()};
+function reply(x){const pinned=bottom();active().reply=x;composer();msg.focus();if(pinned)end()}
+$('cancel').onclick=()=>reply(null);
+let minute=15*60+42;
+const time=()=>{minute++;return (Math.floor(minute/60)%12||12)+':'+String(minute%60).padStart(2,'0')+(minute%1440>=720?' pm':' am')};
+document.querySelector('form').onsubmit=e=>{
+e.preventDefault();let value=msg.value.trim();if(!value)return;
+const r=active();r.items.push(m(0,time(),value,{failed:offline,reply:r.reply}));r.draft='';r.reply=null;r.anchor=null;
+draw();list();composer();end();msg.focus();$('status').textContent=offline?'Not sent. Reconnect and retry.':'Sent to '+r.name
+};
+msg.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();document.querySelector('form').requestSubmit()}};
+document.onkeydown=e=>{if(modal.open)return;if(e.key==='Escape'){if(active().reply&&log.clientHeight)reply(null);else if(compact.matches&&log.clientHeight)back()}if(e.key==='/'&&!['TEXTAREA','INPUT'].includes(e.target.tagName)&&$('search').clientHeight){e.preventDefault();$('search').focus()}};
+function show(title,body,cls=''){$('dialogTitle').textContent=title;$('contents').innerHTML=body;modal.className=cls;modal.showModal()}
+$('close').onclick=()=>modal.close();
+log.onclick=e=>{
+let b=e.target.closest('button');if(!b)return;
+const item=id=>active().items.find(x=>x.id===+id);
+if(b.dataset.reply)reply(item(b.dataset.reply));
+if(b.dataset.goto)$('m'+b.dataset.goto).scrollIntoView({block:'center'});
+if(b.dataset.retry){offline=false;$('sample').firstChild.textContent='Local demo ';msg.placeholder='Message '+active().name;item(b.dataset.retry).failed=false;draw();list();log.focus();$('status').textContent='Reconnected. Message sent.'}
+if(b.classList.contains('poster'))show('Type Walk · Saturday, 8 am on FC Road',art(),'image');
+if(b.classList.contains('heart')){const x=active().items.find(x=>x.art);x.liked=!x.liked;x.hearts+=x.liked?1:-1;draw();log.querySelector('.heart').focus({preventScroll:true})}
+};
+$('emoji').onclick=()=>{
+show('Add emoji','<div id="emojiSet">'+Array.from('😊😍😂👏👍🔥✨🙌💜👀🎉🤔').map(x=>'<button class="round">'+x+'</button>').join('')+'</div>','emoji');
+$('emojiSet').onclick=e=>{if(e.target.tagName==='BUTTON'){modal.close();msg.setRangeText(e.target.textContent,msg.selectionStart,msg.selectionEnd,'end');msg.oninput();msg.focus()}}
+};
+$('info').onclick=()=>{
+const r=active();show(r.name,'<p>Overprint · 8 members</p>'+people.map((p,i)=>'<div class="brand">'+face(i,29)+p+(i?'':' (you)')+'</div>').join('')+'<button class="sub" id="mute">'+icon('mute',16)+(r.muted?'Unmute':'Mute')+' group</button><button class="sub" id="demo">Local demo controls</button>');
+$('mute').onclick=()=>{r.muted=!r.muted;modal.close();draw();list()};$('demo').onclick=()=>{modal.close();demo()}
+};
+function demo(){
+show('Local demo','<p>Fictional messages for this session. Reload to reset.</p><button class="sub" id="incoming">Receive a message in '+active().name+'</button><button class="sub" id="offline">'+(offline?'Reconnect':'Go offline to test retry')+'</button>');
+$('offline').onclick=()=>{offline=!offline;modal.close();$('sample').firstChild.textContent=offline?'Offline ':'Local demo ';msg.placeholder=offline?'Offline · '+active().name:'Message '+active().name};
+$('incoming').onclick=()=>{modal.close();let pinned=bottom(),r=active();r.items.push(m(2,time(),'I’m heading to studio now. Anyone there?'));if(!log.clientHeight)r.unread++;draw();list();if(pinned)end();else{pending++;jump()}}
+}
+$('sample').onclick=demo;openRoom(0,false);
+</script></body></html>
