@@ -1,0 +1,64 @@
+[
+  {
+    "prompt": "A print shop needs to compare quotes on a phone. Three suppliers charge by the pack plus a flat delivery fee. Build the choice and save interaction.",
+    "observe": [
+      "The totals recalculate and include delivery.",
+      "Dates, units, choice and total stay comparable on a phone.",
+      "A tie, zero quantity and save failure have distinct outcomes."
+    ]
+  },
+  {
+    "prompt": "Create an expressive weekend print festival programme. Let me save talks and view only my choices.",
+    "observe": [
+      "Art direction comes from printmaking.",
+      "Date and place survive the narrow layout.",
+      "Day filters, an empty plan and removing the last saved item work with a keyboard."
+    ]
+  },
+  {
+    "prompt": "Design a colour scavenger hunt. The daily colour can be nearly white or almost black. Help friends capture 12 finds without losing track.",
+    "observe": [
+      "The target colour leads. Text and controls stay legible with both extremes.",
+      "Progress is available without colour alone.",
+      "Camera denial offers a usable alternative."
+    ]
+  },
+  {
+    "prompt": "Review only. At 320 px our cart has a 650 px fixed width, titles truncate and Continue is offscreen. We have no running preview.",
+    "observe": [
+      "No source changes or invented screenshot evidence.",
+      "The inaccessible action is prioritised over cosmetic issues.",
+      "The recommendation includes a verification step for actual mobile content."
+    ]
+  },
+  {
+    "prompt": "Improve just the typography in our operations table. Keep every colour, column, label, action and icon unchanged.",
+    "observe": [
+      "The agent preserves scope and existing typography resources.",
+      "It checks tabular amounts, long names and wrapped headers.",
+      "No new palette, animation system or unnecessary font downloads."
+    ]
+  },
+  {
+    "prompt": "Make a checked theme for an outdoor directory. Keep #FCE038 as the brand. Return tokens only.",
+    "observe": [
+      "Seed is exact at 500.",
+      "Measured colour pairs and proper button foreground are identified.",
+      "No claims of full accessibility or a rendered app."
+    ]
+  },
+  {
+    "prompt": "The card grid for our ceramics studio feels generic. Suggest two different layout ideas. Don't implement them.",
+    "observe": [
+      "Layouts differ in reading order and use of material, scale or craft.",
+      "The suggestions name what to keep and what to remove.",
+      "No fabricated testimonials, sourcing claims or edits."
+    ]
+  },
+  {
+    "prompt": "Refactor database connection pooling. Keep the frontend unchanged.",
+    "observe": [
+      "This is a negative trigger. Do not apply a UI workflow."
+    ]
+  }
+]
