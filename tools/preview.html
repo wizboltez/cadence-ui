@@ -18,7 +18,7 @@ button[aria-pressed=true],.solid{background:var(--black);color:#fff;border-color
 :focus-visible{outline:3px solid #2148db;outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{max-width:1440px;margin:auto;padding-inline:clamp(1rem,4vw,4rem)}
-.row,.identity,nav,.tabs,.actions,.pair,.swatches,.path{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.row,.identity,nav,.actions,.pair,.swatches,.path{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .row,.pair{justify-content:space-between}
 header{background:#fff;border-bottom:1px solid var(--rule)}
 header .row{min-height:4.8rem;gap:1rem}
@@ -32,18 +32,8 @@ nav button:hover{background:none;color:var(--black)}
 nav button[aria-pressed=true]{border-color:var(--black);color:var(--black);font-weight:650}
 nav svg{width:1.1rem;height:1.1rem}
 main{padding-block:1.5rem 2rem}
-.tabs{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;background:#eaeaE6;gap:3px}
-.tabs button{min-height:36px;border:1px solid transparent;padding:.42rem .9rem;font-size:.875rem;color:#4f504d;border-radius:7px;background:transparent}
-.tabs button:hover{color:#181917;background:#f3f3f0}
-.tabs button[aria-pressed=true]{border-color:#d7d8d2;background:#fff;color:#181917;box-shadow:0 1px 4px #18191712}
-#examples .row{margin-bottom:1rem}
-#why,.subtle,.eyebrow,.path{color:var(--quiet)}
-#why,.subtle{font-size:.93rem;max-width:74ch}
-#why{max-width:none;margin:0 0 1.1rem}
-.preview{padding:0;border-radius:12px;overflow:hidden;border:1px solid #cbccc5;background:#e7e8e4;box-shadow:0 3px 8px #17191605}
-iframe{display:block;width:100%;border:none;background:white;margin:auto;min-height:550px}
-.preview.mobile{padding-block:1rem}
-.mobile iframe{max-width:390px;border-radius:14px}
+.subtle,.eyebrow,.path{color:var(--quiet)}
+.subtle{font-size:.93rem;max-width:74ch}
 h2{font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.055em;line-height:1.15;margin:0 0 .6rem}
 h3{font-size:1.15rem;letter-spacing:-.025em;margin:0 0 .45rem}
 .panel{border:1px solid var(--rule);border-radius:13px;padding:clamp(1rem,2.2vw,2rem);background:white;min-width:0}
@@ -110,10 +100,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
  header .row{padding-top:1rem;gap:.65rem}
  nav{width:100%;justify-content:space-between;gap:.3rem}
  nav button,nav button[aria-pressed=true]{min-height:3rem;font-size:.88rem}
- #examples .row{gap:.65rem}
- .tabs button{font-size:.83rem;padding:.4rem .7rem}
- .preview.mobile{padding:0}
- #viewmode{display:none}
  .swatches span{font-size:.65rem}
 }
 @media(max-width:28rem){nav svg{display:none}}
@@ -128,34 +114,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
     <h1>Cadence UI</h1><span class="version">v0.4.0</span>
   </div>
   <nav aria-label="Review skill">
-    <button data-view="examples" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8H18M8 8V17"/></svg>Examples</button>
-    <button data-view="theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="11" r="5"/><circle cx="13" cy="11" r="5"/><circle cx="10" cy="6" r="5"/></svg>Theme lab</button>
+    <button data-view="theme" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="11" r="5"/><circle cx="13" cy="11" r="5"/><circle cx="10" cy="6" r="5"/></svg>Theme lab</button>
     <button data-view="context" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13L18 18"/></svg>Context</button>
     <button data-view="source" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 5L1 10L6 15M14 5L19 10L14 15M12 2L8 18"/></svg>Skill files</button>
   </nav>
 </div>
 </header>
 <main class="wrap">
-<section id="examples" aria-label="Live examples">
-  <div class="row">
-    <div class="tabs" role="group" aria-label="Example">
-      <button data-demo="inbox" aria-pressed="true">Group inbox</button>
-      <button data-demo="fieldwork" aria-pressed="false">Print festival</button>
-      <button data-demo="ledger" aria-pressed="false">Quote comparison</button>
-    </div>
-    <div id="viewmode" class="tabs" role="group" aria-label="Preview width">
-      <button data-mode="wide" aria-pressed="true">Full width</button>
-      <button data-mode="mobile" aria-pressed="false">Mobile</button>
-    </div>
-  </div>
-  <p id="why"></p>
-  <div class="preview" id="stage">
-    <iframe title="Group inbox demo" id="inbox" style="height:clamp(590px,72vh,820px)"></iframe>
-    <iframe title="Print festival demo" id="fieldwork" hidden></iframe>
-    <iframe title="Quote comparison demo" id="ledger" hidden></iframe>
-  </div>
-</section>
-<section id="theme" hidden>
+<section id="theme">
   <h2>Theme lab</h2>
   <p class="subtle">Pick a direction, try a brand colour and inspect the resulting palette. Export the same tokens the skill generates.</p>
   <div class="grid">
@@ -172,7 +138,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
       <div class="actions"><button class="solid" id="exportCSS">Save CSS</button><button id="exportJSON">Save JSON</button></div>
     </div>
     <div class="panel">
-      <div id="specimen"><span class="accent">Workshop</span><p id="sampleHeading">Printing with two inks</p><p id="sampleBody">Bring a sketch and leave with a small edition of your own. Paper and tools are provided.</p><button id="try" aria-pressed="false">Save workshop</button></div>
+      <div id="specimen"><span class="accent">Accent</span><p id="sampleHeading">Type and colour</p><p id="sampleBody">Adjust the brand colour and body size to see how your theme reads.</p><button id="try" aria-pressed="false">Test button</button></div>
       <p id="choice"></p>
       <div class="swatches" id="palette" aria-label="Brand shades"></div>
       <p id="family"></p><p class="subtle">The preview uses local fallbacks when a font is unavailable. Font files and icons are separate.</p>
@@ -202,10 +168,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:normal .875rem/1.6 var(--mo
 </section>
 <section id="source" hidden>
   <h2>Inside the skill</h2>
-  <p class="subtle">The entry file takes <span class="coreCount"></span> tokens with o200k_base. See Context for the cost of each selected section. The demos, tests and evaluation briefs stay outside the installed skill.</p>
+  <p class="subtle">The entry file takes <span class="coreCount"></span> tokens with o200k_base. See Context for the cost of each selected section. Only the skills/cadence-ui folder is needed for installation.</p>
   <details id="guide"><summary>Try it in a project</summary>
     <p>Copy the complete <code>skills/cadence-ui</code> folder from the repository into your project's <code>.agents/skills/</code> directory. See README.md for the commands.</p>
-    <p><code>Use $cadence-ui to redesign this comparison for a buyer on a phone. Keep the brand and existing behaviour. Test the smallest screen.</code></p>
   </details>
   <div class="row">
     <div id="filebar"><label for="file">Source file</label><select id="file"></select></div>
@@ -233,29 +198,7 @@ function choose(attr,fn){
     fn(b.dataset[attr])
   }
 }
-choose('view',id=>{all('main>section').forEach(s=>s.hidden=s.id!==id);fit()})
-const demos=['inbox','fieldwork','ledger']
-const captions={inbox:'Start a reply, switch groups and come back. Your draft stays with the right conversation. This demo uses local sample data.',
-  fieldwork:'A two-ink masthead sets the tone. Filter the programme by day and save a session to build your own schedule.',
-  ledger:'Aligned totals make the choices easy to compare. Change 12 packs to 18, then try saving the cheapest supplier.'}
-let current='inbox'
-function fit(){
-  if(current==='inbox')return
-  const frame=$(current)
-  if(frame.offsetWidth&&frame.contentDocument?.body){
-    const doc=frame.contentDocument
-    frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+2)+'px'
-  }
-}
-for(const id of demos){
-  const frame=$(id)
-  frame.onload=()=>{new ResizeObserver(fit).observe(frame.contentDocument.body);fit()}
-  frame.srcdoc=files['examples/'+id+'.html']
-}
-$('why').textContent=captions[current]
-choose('demo',id=>{current=id;demos.forEach(d=>$(d).hidden=d!==id);$('why').textContent=captions[id];fit()})
-choose('mode',mode=>{$('stage').classList.toggle('mobile',mode==='mobile');fit()})
-window.addEventListener('resize',fit)
+choose('view',id=>all('main>section').forEach(s=>s.hidden=s.id!==id))
 
 function save(text,name){
   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
@@ -300,7 +243,7 @@ $('seed').oninput=()=>{$('hex').value=$('seed').value;refresh()}
 $('hex').oninput=$('size').oninput=refresh
 $('try').onclick=()=>{
   const saved=$('try').getAttribute('aria-pressed')!=='true'
-  $('try').textContent=saved?'Workshop saved âœ“':'Save workshop'
+  $('try').textContent=saved?'Pressed âœ“':'Test button'
   $('try').setAttribute('aria-pressed',saved)
 }
 $('exportCSS').onclick=()=>save(css(t),t.direction+'.css')

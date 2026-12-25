@@ -9,7 +9,7 @@ const read = p => readFileSync(join(root,p),'utf8').replaceAll('\r\n','\n')
 const main = 'skills/cadence-ui/'
 const files = ['SKILL.md', 'agents/openai.yaml','assets/directions.json','assets/context.json',
   ...['references','scripts'].flatMap(dir=>readdirSync(join(root,main,dir)).sort().filter(x=>/^[a-z-]+\.(?:md|mts)$/.test(x)).map(x=>dir+'/'+x))]
-const repo = [...files.map(p=>main+p),'README.md','examples/fieldwork.html','examples/ledger.html','examples/inbox.html',
+const repo = [...files.map(p=>main+p),'README.md',
   'evaluations/briefs.json','evaluations/review.md','tests/color.test.mts','tests/tokens.test.mts',
   'tests/context.test.mts','tests/browser.mjs','tests/public.mjs','package.json','tools/index-context.mjs','tools/preview.mjs','tools/preview.html','.gitignore','.gitattributes']
 const source = Object.fromEntries(repo.map(path=>[path,read(path)]))
